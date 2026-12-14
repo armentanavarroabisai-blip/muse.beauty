@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Diez looks de maquillaje y productos para recrearlos con Muse Beauty.">
+<title>Inspo | Muse Beauty</title>
+<link rel="icon" href="mbbeauty.jpg" type="image/jpeg">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&amp;display=swap" rel="stylesheet">
+<style>
+    :root {
+        color-scheme: light;
+        --tinta: #492336;
+        --vino: #8e2555;
+        --pink: #f9b6d7;
+        --paper: #fff8f0;
+        --borde: #eac2d3;
+        --titulo: "Playfair Display", Georgia, serif;
+        --cuerpo: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--tinta); background: var(--paper); font: 16px/1.52 var(--cuerpo); }
+    h1, h2, h3, p { margin: 0 0 .55em; }
+    h1, h2, h3 { font-family: var(--titulo); line-height: 1.05; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { cursor: pointer; color: inherit; font: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--vino); outline-offset: 4px; }
+
+    .contenedor { width: min(1170px, calc(100% - 42px)); margin-inline: auto; }
+    .fila { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 15px; }
+    .entre { justify-content: space-between; }
+    header { border-bottom: 1px solid var(--borde); background: #fff4f9; }
+    .cabecera { min-height: 74px; padding-block: 9px; }
+    .marca { display: inline-flex; align-items: center; gap: 9px; font: 700 25px var(--titulo); text-decoration: none; }
+    .marca img { width: 47px; height: 47px; object-fit: contain; border-radius: 9px; }
+    nav a { font-size: 14px; font-weight: 700; text-decoration: none; }
+    nav a:hover, nav a[aria-current] { color: var(--vino); text-decoration: underline; text-underline-offset: 4px; }
+
+    .portada {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center;
+        margin-top: 22px; padding: clamp(22px, 5vw, 52px);
+        overflow: hidden; border: 1px solid #edaccd; border-radius: 27px;
+        background: radial-gradient(#bb548b33 1px, transparent 1px), linear-gradient(140deg, #ffe5ef, #f8b2d6);
+        background-size: 15px 15px, auto;
+    }
+
+    .portada h1 { margin: 0; color: #752044; font-size: clamp(60px, 12vw, 142px); letter-spacing: -.085em; }
+    .portada .subtitulo { color: var(--vino); font: italic 600 clamp(22px, 4vw, 43px) var(--titulo); }
+    .portada p { max-width: 36ch; }
+    .portada-fotos { position: relative; min-height: 335px; }
+    .recorte {
+        position: absolute; width: 57%; height: 86%; object-fit: cover;
+        border: 7px solid #fffbf5; border-radius: 15px; box-shadow: 0 8px 20px #70314c32;
+    }
+    .recorte:first-child { left: 1%; top: 4%; transform: rotate(-9deg); }
+    .recorte:nth-child(2) { right: 1%; bottom: 3%; transform: rotate(8deg); }
+    .estrella { position: absolute; width: 64px; aspect-ratio: 1; background: #fff59d; clip-path: polygon(50% 0,60% 35%,100% 37%,69% 59%,80% 98%,50% 74%,20% 98%,31% 59%,0 37%,40% 35%); }
+    .estrella.primera { top: 1%; right: 2%; transform: rotate(15deg); }
+    .estrella.segunda { bottom: 1%; left: 2%; width: 48px; background: #82e1e2; transform: rotate(-14deg); }
+
+    .boton, .chip {
+        display: inline-block; min-height: 42px; padding: 9px 16px; border-radius: 999px;
+        border: 1px solid var(--vino); font-weight: 700; text-decoration: none;
+    }
+
+    .boton { color: white; background: var(--vino); }
+    .boton:hover { background: #692041; }
+    .chip { color: var(--vino); background: #fffdf9; }
+    .chip:hover { background: #ffe3f0; }
+    .chip[aria-pressed="true"] { background: var(--vino); color: white; }
+    .galeria { padding: clamp(34px, 6vw, 64px) 0; }
+    .galeria > h2 { font-size: clamp(32px, 5vw, 56px); }
+    .filtros { gap: 7px; }
+    #cantidad-looks { margin: 9px 0 14px; font-size: 14px; }
+
+    .rejilla { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; align-items: stretch; }
+    .look {
+        --acento: #f8c4df;
+        display: flex; flex-direction: column; min-width: 0;
+        border: 1px solid #e4b7cb; border-radius: 20px; overflow: hidden;
+        background: var(--acento); box-shadow: 0 5px 13px #7c315415;
+    }
+    .look:nth-child(5n + 2) { --acento: #fcebb0; }
+    .look:nth-child(5n + 3) { --acento: #c9e9ed; }
+    .look:nth-child(5n + 4) { --acento: #f4cfb9; }
+    .look:nth-child(5n + 5) { --acento: #e8d8f4; }
+    .look-foto { position: relative; display: block; aspect-ratio: 4 / 3.6; margin: 10px 10px 0; overflow: hidden; border-radius: 13px; background: #f5dce6; }
+    .look-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 36%; transition: transform .3s ease; }
+    .look-foto:hover img { transform: scale(1.055); }
+    .look .tipo { position: absolute; left: 9px; bottom: 8px; padding: 4px 9px; border: 1px solid #eac9d8; border-radius: 999px; background: #fff9f4; color: #722447; font-size: 12px; font-weight: 700; }
+    .look-info { display: flex; flex: 1; flex-direction: column; align-items: start; padding: 13px 14px 15px; }
+    .look-info h3 { font-size: clamp(22px, 3vw, 32px); letter-spacing: -.025em; }
+    .look-info p { font-size: 14px; }
+    .look-info .chip { margin-top: auto; }
+
+    dialog { width: min(805px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid #e8adc9; border-radius: 20px; color: var(--tinta); background: #fff5fa; overflow: auto; }
+    dialog::backdrop { background: #502239aa; }
+    .dialogo-cabecera { position: sticky; z-index: 1; top: 0; padding: 11px 15px; background: #f7cbdf; border-bottom: 1px solid #e8adc9; }
+    .dialogo-cabecera h2 { margin: 0; font-size: clamp(24px, 4vw, 35px); }
+    .dialogo-cabecera form { margin: 0; }
+    .dialogo-cuerpo { display: grid; grid-template-columns: 42% 58%; }
+    .dialogo-foto { width: 100%; height: 100%; max-height: 520px; object-fit: cover; object-position: center 31%; }
+    .dialogo-detalle { padding: 18px; }
+    .dialogo-detalle h3 { margin: 13px 0 8px; font-size: 22px; }
+    #sugerencias { display: grid; gap: 8px; }
+    .producto { display: grid; grid-template-columns: 55px minmax(0,1fr); align-items: center; gap: 10px; padding: 8px; border: 1px solid #ecc6d7; border-radius: 10px; background: white; text-decoration: none; }
+    .producto:hover { text-decoration: underline; }
+    .producto img { width: 55px; height: 55px; padding: 3px; background: #fff0f6; border-radius: 6px; object-fit: contain; }
+    .producto strong, .producto small { display: block; overflow-wrap: anywhere; }
+    .producto small { color: var(--vino); }
+
+    footer { background: #572e44; color: #fff1f8; padding: 24px 0; }
+    footer a { overflow-wrap: anywhere; }
+    footer :focus-visible { outline-color: white; }
+
+    @media(max-width:760px) {
+        .rejilla { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+        .portada-fotos { min-height: 260px; }
+    }
+
+    @media(max-width:520px) {
+        .contenedor { width: calc(100% - 25px); }
+        .portada { grid-template-columns: 1fr; gap: 5px; }
+        .portada-fotos { min-height: 205px; }
+        .look-info { padding: 10px; }
+        .look-info .chip { padding-inline: 9px; font-size: 13px; }
+        .look-foto { margin: 6px 6px 0; }
+        .dialogo-cuerpo { grid-template-columns: 1fr; }
+        .dialogo-foto { max-height: 235px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) { .look-foto img { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+    <div class="contenedor fila entre cabecera">
+        <a class="marca" href="principal.html"><img src="mbbeauty.jpg" alt="">Muse Beauty</a>
+        <nav class="fila" aria-label="Men&uacute; principal">
+            <a href="principal.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="inspo.html" aria-current="page">Inspo</a>
+        </nav>
+    </div>
+</header>
+
+<main class="contenedor">
+    <section class="portada" aria-labelledby="titulo">
+        <div>
+            <h1 id="titulo">Inspo</h1>
+            <p class="subtitulo">Maqu&iacute;llate a tu manera.</p>
+            <p>Diez ideas para jugar con el rubor, el brillo y el color. Abre el look que quieras recrear.</p>
+            <a class="boton" href="#looks">Explorar los looks</a>
+        </div>
+        <div class="portada-fotos" aria-hidden="true">
+            <img class="recorte" src="inspo-fotos/limon-rosa.webp" alt="">
+            <img class="recorte" src="inspo-fotos/gloss-rosa.webp" alt="">
+            <span class="estrella primera"></span>
+            <span class="estrella segunda"></span>
+        </div>
+    </section>
+
+    <section id="looks" class="galeria" aria-labelledby="titulo-looks">
+        <h2 id="titulo-looks">Elige tu look</h2>
+        <div class="fila filtros" role="group" aria-label="Filtra los looks">
+            <button class="chip" type="button" data-filtro="" aria-pressed="true">Todos</button>
+            <button class="chip" type="button" data-filtro="Ojos" aria-pressed="false">Ojos</button>
+            <button class="chip" type="button" data-filtro="Labios" aria-pressed="false">Labios</button>
+            <button class="chip" type="button" data-filtro="Rostro" aria-pressed="false">Rostro</button>
+            <button class="chip" type="button" data-filtro="Creativo" aria-pressed="false">Creativo</button>
+        </div>
+        <p id="cantidad-looks" role="status"></p>
+        <div id="tarjetas" class="rejilla"></div>
+    </section>
+</main>
+
+<footer>
+    <div class="contenedor fila entre">
+        <strong>Muse Beauty</strong>
+        <a href="principal.html">Volver al inicio</a>
+        <a href="fuentes-inspo.csv" download>Fuentes de las fotos</a>
+    </div>
+</footer>
+
+<dialog id="detalle-look" aria-labelledby="detalle-titulo">
+    <div class="fila entre dialogo-cabecera">
+        <h2 id="detalle-titulo"></h2>
+        <form method="dialog"><button class="chip" type="submit">Cerrar</button></form>
+    </div>
+    <div class="dialogo-cuerpo">
+        <img class="dialogo-foto" id="detalle-foto" alt="">
+        <div class="dialogo-detalle">
+            <h3>C&oacute;mo recrearlo</h3>
+            <p id="detalle-pasos"></p>
+            <h3>Productos sugeridos</h3>
+            <div id="sugerencias"></div>
+        </div>
+    </div>
+</dialog>
+
+<template id="plantilla-look">
+    <article class="look">
+        <a class="look-foto"><img alt="" loading="lazy"><span class="tipo"></span></a>
+        <div class="look-info"><h3></h3><p></p><a class="chip">Ver look &rarr;</a></div>
+    </article>
+</template>
+
+<template id="plantilla-producto">
+    <a class="producto">
+        <img alt="" loading="lazy">
+        <div><strong></strong><small></small></div>
+    </a>
+</template>
+
+<script>
+    const datos = {"looks": [["pastel-aqua", "Pastel aqua", "Ojos", "Sombra aqua suave con pesta\u00f1as definidas.", "Difumina la sombra aqua sobre el p\u00e1rpado y suaviza el borde con una brocha limpia. Aplica una capa de m\u00e1scara en las pesta\u00f1as superiores.", ["ojos-11", "ojos-01"]], ["gloss-rosa", "Gloss rosa", "Labios", "Labios brillantes con un tono rosa suave.", "Aplica gloss rosa desde el centro hacia las comisuras. Da un segundo toque en el centro si quieres concentrar el brillo.", ["labios-02", "labios-01"]], ["ojos-de-color", "Ojos de color", "Creativo", "Sombras en contraste y piel luminosa.", "Coloca un tono fr\u00edo en el p\u00e1rpado y a\u00f1ade uno claro cerca del lagrimal. Usa un toque de iluminador en los p\u00f3mulos.", ["ojos-11", "rostro-07"]], ["limon-rosa", "Lim\u00f3n y fresa", "Creativo", "Amarillo luminoso con un toque rosa.", "Aplica sombra amarilla clara en el centro del p\u00e1rpado y difumina rosa en el borde exterior. Mant\u00e9n los labios suaves.", ["ojos-12", "labios-01"]], ["atardecer", "Atardecer pop", "Creativo", "Contraste de azul, amarillo y rubor rosado.", "Coloca sombra azul cerca de las pesta\u00f1as y amarillo en el pliegue. Termina con rubor en las mejillas.", ["ojos-12", "rostro-02"]], ["mejillas-rosa", "Mejillas de fresa", "Rostro", "Rubor rosa concentrado en las mejillas.", "Aplica poco rubor en la parte alta de las mejillas y difumina hacia afuera. Agrega brillo a los labios.", ["rostro-02", "labios-02"]], ["berry-gloss", "Frambuesa brillante", "Labios", "Gloss con un toque de color intenso.", "Elige un brillo con color y apl\u00edcalo en capas delgadas. Deja que el gloss sea el centro del look.", ["labios-02", "labios-14"]], ["duo-pastel", "D\u00fao pastel", "Ojos", "Dos sombras claras en un mismo look.", "Pon el tono m\u00e1s claro en la mitad interna del p\u00e1rpado. Difumina el segundo color en el extremo exterior y termina con m\u00e1scara.", ["ojos-11", "ojos-02"]], ["glam", "Glam rosado", "Ojos", "Ojos definidos con un acabado m\u00e1s intenso.", "Aplica una sombra suave en el centro, define la l\u00ednea de las pesta\u00f1as y a\u00f1ade m\u00e1scara.", ["ojos-10", "ojos-01"]], ["rosa-natural", "Rosa natural", "Rostro", "Rubor ligero y brillo para un look diario.", "Con una brocha suave, aplica un poco de rubor en las mejillas. Termina con gloss.", ["rostro-04", "labios-01"]]], "productos": {"labios-01": ["Gloss labial", "Italia Deluxe", "Labios", "glossitalia1.jpg"], "labios-02": ["Gloss NYX", "NYX", "Labios", "nyxgloss1.jpg"], "labios-14": ["The Valley", "ColourPop", "Labios", "muse-productos/labios-14.webp"], "ojos-01": ["Sky High", "Maybelline", "Ojos", "mascarasky.jpg"], "ojos-02": ["Mascara de pestanas", "Essence", "Ojos", "mascaraessence1.jpg"], "ojos-10": ["Angel and Villain 24 Pan Eyeshadow Palette", "ColourPop", "Ojos", "muse-productos/ojos-10.webp"], "ojos-11": ["Aurora Struck", "ColourPop", "Ojos", "muse-productos/ojos-11.webp"], "ojos-12": ["Pallet Town", "ColourPop", "Ojos", "muse-productos/ojos-12.webp"], "rostro-02": ["Rubor Compacto", "Bissu", "Rostro", "ruborbissu1.jpg"], "rostro-04": ["Baked Blush", "Milani", "Rostro", "bakedblush1.jpg"], "rostro-07": ["BeBella Fairy Dust Highlighter Stick", "Beauty Creations", "Rostro", "muse-productos/rostro-07.webp"]}};
+    const id = nombre => document.getElementById(nombre);
+    const tarjetas = id('tarjetas');
+    const ventana = id('detalle-look');
+    const botones = Array.from(document.querySelectorAll('[data-filtro]'));
+    let filtro = '';
+    let volverAlCerrar = '#looks';
+    let ultimoEnlace = null;
+
+    function rutaFoto(codigo) {
+        return 'inspo-fotos/' + codigo + '.webp';
+    }
+
+    function productoSugerido(codigo) {
+        const [nombre, marca, categoria] = datos.productos[codigo];
+        const fragmento = id('plantilla-producto').content.cloneNode(true);
+        const enlace = fragmento.querySelector('a');
+        const url = new URL('productos.html', location.href);
+        url.searchParams.set('categoria', categoria);
+        url.searchParams.set('marca', nombre);
+        url.hash = 'catalogo';
+        enlace.href = url.href;
+        fragmento.querySelector('img').src = rutaFoto('producto-' + codigo);
+        fragmento.querySelector('strong').textContent = nombre;
+        fragmento.querySelector('small').textContent = marca;
+        return fragmento;
+    }
+
+    function abrirLook(look) {
+        const [codigo, nombre, , descripcion, pasos, productos] = look;
+        id('detalle-titulo').textContent = nombre;
+        id('detalle-foto').src = rutaFoto(codigo);
+        id('detalle-foto').alt = descripcion;
+        id('detalle-pasos').textContent = pasos;
+        id('sugerencias').replaceChildren(...productos.map(productoSugerido));
+        if (!ventana.open) ventana.showModal();
+        ventana.scrollTop = 0;
+    }
+
+    function mostrarLooks() {
+        const visibles = datos.looks.filter(look => !filtro || filtro === look[2]);
+        id('cantidad-looks').textContent = visibles.length + (visibles.length === 1 ? ' look' : ' looks');
+        botones.forEach(boton => boton.setAttribute('aria-pressed', String(boton.dataset.filtro === filtro)));
+
+        tarjetas.replaceChildren(...visibles.map(look => {
+            const [codigo, nombre, tipo, descripcion] = look;
+            const fragmento = id('plantilla-look').content.cloneNode(true);
+            const img = fragmento.querySelector('img');
+            img.src = rutaFoto(codigo);
+            img.alt = descripcion;
+            fragmento.querySelector('.tipo').textContent = tipo;
+            fragmento.querySelector('h3').textContent = nombre;
+            fragmento.querySelector('p').textContent = descripcion;
+
+            fragmento.querySelectorAll('a').forEach(enlace => {
+                enlace.href = '#' + codigo;
+                enlace.setAttribute('aria-label', 'Ver look ' + nombre);
+                enlace.addEventListener('click', evento => {
+                    if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+                    evento.preventDefault();
+                    ultimoEnlace = enlace;
+                    volverAlCerrar = location.hash || '#looks';
+                    history.replaceState(null, '', '#' + codigo);
+                    abrirLook(look);
+                });
+            });
+
+            return fragmento;
+        }));
+    }
+
+    botones.forEach(boton => boton.addEventListener('click', () => {
+        filtro = boton.dataset.filtro;
+        mostrarLooks();
+    }));
+
+    ventana.addEventListener('close', () => {
+        history.replaceState(null, '', volverAlCerrar);
+        if (ultimoEnlace && ultimoEnlace.isConnected) ultimoEnlace.focus();
+    });
+
+    function abrirDesdeEnlace() {
+        const look = datos.looks.find(item => '#' + item[0] === location.hash);
+        if (look) abrirLook(look);
+    }
+
+    window.addEventListener('hashchange', abrirDesdeEnlace);
+    mostrarLooks();
+    abrirDesdeEnlace();
+</script>
+</body>
+</html>

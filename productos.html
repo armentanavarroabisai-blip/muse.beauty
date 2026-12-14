@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse Beauty | Productos</title>
+<link rel="icon" href="mbbeauty.jpg" type="image/jpeg">
+
+<style>
+    :root {
+        --fondo: #fff8f4;
+        --tinta: #4b3036;
+        --vino: #993e61;
+        --rosa: #f6d3df;
+        --cacao-claro: #ead1c5;
+        --vainilla: #f8ebd3;
+        --petalo: #f9e5ea;
+        --malva: #eedce8;
+        --frutilla: #f3c1d3;
+        --borde: #ead2d9;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fondo); color: var(--tinta); font: 16px/1.5 Arial, sans-serif; }
+    h1, h2, h3, p { margin: 0 0 10px; }
+    h1, h2 { font-family: Georgia, serif; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    input, button, select { color: inherit; font: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--vino); outline-offset: 3px; }
+
+    .contenedor { width: min(1200px, calc(100% - 36px)); margin-inline: auto; }
+    .fila, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+    .separada { justify-content: space-between; }
+
+    header { background: white; border-bottom: 1px solid var(--borde); }
+    .cabecera { min-height: 78px; padding-block: 10px; }
+    .marca { display: flex; align-items: center; gap: 10px; font: bold 26px Georgia, serif; text-decoration: none; }
+    .marca img { width: 57px; height: 52px; object-fit: contain; }
+    nav a { font-size: 14px; font-weight: bold; text-decoration: none; }
+    nav a:hover, nav a[aria-current] { color: var(--vino); text-decoration: underline; }
+
+    .boton, .borde {
+        display: inline-block;
+        min-height: 42px;
+        padding: 8px 15px;
+        border: 1px solid var(--vino);
+        border-radius: 999px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .boton { background: var(--vino); color: white; }
+    .boton:hover { background: #7e304e; }
+    .borde { background: white; color: var(--vino); }
+    .borde:hover { background: #fff1f5; }
+    .enlace { border: 0; padding: 4px 0; background: transparent; color: var(--vino); font-weight: bold; text-decoration: underline; }
+
+    .hero {
+        display: grid;
+        grid-template-columns: 1fr 1.35fr 1fr;
+        margin-top: 20px;
+        overflow: hidden;
+        border-radius: 22px;
+        background: var(--rosa);
+    }
+
+    .hero .foto-hero { width: 100%; height: 100%; min-height: 345px; object-fit: cover; }
+    .hero-centro { display: grid; align-content: center; justify-items: center; gap: 8px; padding: 23px 12px; text-align: center; }
+    .hero-centro img { width: min(90%, 325px); max-height: 150px; object-fit: contain; }
+    .hero-centro strong { color: var(--vino); font: italic bold 32px Georgia, serif; }
+    .hero h1 { font-size: clamp(35px, 5vw, 60px); line-height: 1.05; }
+    .hero p { max-width: 28ch; }
+
+    .promociones { position: relative; margin: 15px 0 23px; }
+    .visor { overflow: hidden; border-radius: 16px; touch-action: pan-y pinch-zoom; }
+    .pista { display: flex; transition: transform .45s ease; }
+
+    .promo {
+        display: grid;
+        align-content: center;
+        flex: 0 0 100%;
+        min-height: 112px;
+        padding: 12px 48px;
+        background: var(--rosa);
+        text-align: center;
+    }
+
+    .promo:nth-child(2) { background: var(--vainilla); }
+    .promo:nth-child(3) { background: var(--cacao-claro); }
+    .promo strong { font: bold clamp(20px, 3.5vw, 31px) Georgia, serif; }
+    .promo span { font-size: 14px; }
+    .flecha { position: absolute; top: 33px; min-width: 39px; padding: 6px; }
+    #anterior { left: 7px; }
+    #siguiente { right: 7px; }
+    .control-promo { justify-content: flex-end; margin-top: 5px; }
+
+    .catalogo { padding-bottom: 46px; }
+    .catalogo > h2 { font-size: clamp(32px, 6vw, 49px); }
+
+    .categorias { display: flex; gap: 8px; overflow-x: auto; padding: 5px 3px 12px; }
+    .categorias button { flex: 0 0 auto; border: 1px solid #d5b5be; border-radius: 999px; padding: 8px 14px; background: white; font-weight: bold; }
+    .categorias [data-cat="Rostro"] { background: var(--vainilla); }
+    .categorias [data-cat="Ojos"] { background: var(--malva); }
+    .categorias [data-cat="Labios"] { background: var(--rosa); }
+    .categorias [data-cat="Cejas"] { background: var(--petalo); }
+    .categorias [data-cat="Herramientas"] { background: var(--frutilla); }
+    .categorias [aria-pressed="true"] { background: var(--vino); color: white; border-color: var(--vino); }
+
+    .busqueda { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+    .busqueda label { display: block; margin-bottom: 4px; font-size: 14px; font-weight: bold; }
+    input[type="search"], select { width: 100%; min-height: 45px; padding: 8px 11px; border: 1px solid #c89fac; border-radius: 10px; background: white; }
+    .meta { margin-block: 10px; }
+    .meta p { margin: 0; }
+    #estado { color: var(--vino); min-height: 1.5em; }
+
+    .productos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .producto { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--borde); border-radius: 16px; background: white; }
+    .foto { display: grid; position: relative; place-items: center; aspect-ratio: 1; background: #fff1f5; }
+    .foto img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 12px; object-fit: contain; }
+    .respaldo { color: var(--vino); font: bold 23px Georgia, serif; }
+    .descuento { position: absolute; top: 8px; left: 8px; z-index: 1; padding: 3px 8px; border-radius: 999px; background: var(--vino); color: white; font-size: 12px; font-weight: bold; }
+    .info { display: flex; flex: 1; flex-direction: column; padding: 13px; }
+    .tipo, .detalle { font-size: 13px; }
+    .info h3 { font-size: 17px; line-height: 1.3; }
+    .precios { margin-top: auto; color: var(--vino); font-weight: bold; }
+    .precios del { margin-right: 5px; color: #6e4c5c; font-size: 13px; }
+
+    dialog { width: min(500px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 20px; border: 1px solid var(--borde); border-radius: 19px; background: white; color: var(--tinta); }
+    dialog::backdrop { background: #4b303685; }
+    dialog h2 { font-size: 31px; }
+    .articulo-bolsa { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 11px 0; border-bottom: 1px solid var(--borde); }
+    .cantidad { min-width: 38px; min-height: 38px; padding: 4px; }
+    #subtotal { margin-top: 14px; font-weight: bold; }
+
+    footer { padding: 26px 0; background: #593943; color: #fff8f1; }
+    footer strong { font: bold 25px Georgia, serif; }
+    footer a { display: inline-block; margin-right: 12px; }
+    footer :focus-visible { outline-color: var(--rosa); }
+
+    @media (max-width: 850px) {
+        .productos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .hero .foto-hero { min-height: 270px; }
+    }
+
+    @media (max-width: 620px) {
+        .contenedor { width: calc(100% - 26px); }
+        .cabecera nav { order: 3; width: 100%; }
+        .hero { grid-template-columns: 1fr 1fr; }
+        .hero-centro { grid-column: 1 / -1; grid-row: 1; }
+        .hero-centro img { max-height: 110px; }
+        .hero .foto-hero { min-height: 0; height: 145px; }
+        .busqueda { grid-template-columns: 1fr; }
+        .productos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .info { padding: 10px; }
+        .info button { padding-inline: 6px; font-size: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .pista { transition: none; }
+    }
+    /* Acabados del catalogo napolitano. */
+    body { background: linear-gradient(180deg, #fff2f6, var(--fondo) 34rem); }
+
+    #abrir-bolsa { align-items: center; }
+
+    #contador {
+        display: grid;
+        place-items: center;
+        min-width: 24px;
+        height: 24px;
+        padding-inline: 4px;
+        border-radius: 99px;
+        color: var(--vino);
+        background: #fff2f6;
+        font-size: 13px;
+    }
+
+    .hero {
+        border: 1px solid var(--borde);
+        background: linear-gradient(145deg, #f9e7de, var(--rosa) 70%);
+        box-shadow: 0 10px 25px #6f3c4811;
+    }
+
+    .hero-centro img { filter: drop-shadow(0 5px 9px #85435a20); }
+    .hero h1 { font-size: clamp(31px, 4.4vw, 54px); }
+    .visor { border: 1px solid var(--borde); }
+
+    .busqueda {
+        padding: 14px;
+        border: 1px solid var(--borde);
+        border-radius: 16px;
+        background: #fff1f5;
+    }
+
+    .producto { box-shadow: 0 5px 14px #5939430b; }
+    .producto:nth-child(3n + 1) .foto { background: #fbe6ee; }
+    .producto:nth-child(3n + 2) .foto { background: #fcf1df; }
+    .producto:nth-child(3n + 3) .foto { background: #f1e2db; }
+    .info { background: #fffdfc; }
+
+    .producto .boton {
+        color: var(--vino);
+        background: #fae1ea;
+    }
+
+    .producto .boton:hover {
+        color: white;
+        background: var(--vino);
+    }
+
+    @media (max-width: 400px) {
+        .marca { font-size: 21px; }
+        .marca img { width: 44px; height: 42px; }
+        #abrir-bolsa { padding-inline: 9px; }
+    }
+
+    #bolsa {
+        width: min(530px, calc(100% - 24px));
+        padding: 0;
+        border: 2px solid #ecc0d4;
+        background: #fff5f9;
+        box-shadow: 0 20px 65px #65304842;
+    }
+
+    #bolsa::backdrop { background: #5a294c8c; }
+
+    .carrito-cabecera {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        padding: 20px;
+        background: linear-gradient(115deg, #ffe1ee, #f7bdd8);
+        border-bottom: 1px solid #ecc0d4;
+    }
+
+    .carrito-cabecera h2 { color: #822c55; margin: 0; }
+    #lista-bolsa { display: grid; gap: 9px; padding: 14px 16px 0; }
+    #lista-bolsa:empty { display: none; }
+
+    .articulo-bolsa {
+        grid-template-columns: 64px minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 9px;
+        border: 1px solid #efd0df;
+        border-radius: 14px;
+        background: white;
+    }
+
+    .carrito-foto {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 64px;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: 10px;
+        background: #fae3ee;
+    }
+
+    .carrito-foto img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 4px; object-fit: contain; }
+    .carrito-foto svg { color: #9b5275; }
+    .carrito-datos { min-width: 0; overflow-wrap: anywhere; }
+    .carrito-datos strong { display: block; line-height: 1.3; font-size: 14px; }
+    .carrito-datos small { color: #822c55; font-weight: bold; }
+    .carrito-cantidad { gap: 5px; flex-wrap: nowrap; }
+    .carrito-cantidad .cantidad { min-width: 34px; min-height: 34px; background: #fff1f7; }
+
+    .carrito-resumen { padding: 15px 16px 16px; }
+    #subtotal { margin: 0; padding: 12px; border-radius: 11px; background: #f9deec; color: #6d2447; }
+    #aviso-bolsa { margin: 6px 0; }
+    #aviso-bolsa:empty { display: none; }
+    #ir-pago { width: 100%; margin-top: 10px; text-align: center; background: #a43b6c; }
+    #ir-pago:hover { background: #81264f; }
+
+    @media (max-width: 440px) {
+        .articulo-bolsa { grid-template-columns: 56px minmax(0, 1fr); }
+        .carrito-foto { width: 56px; grid-row: span 2; }
+        .carrito-cantidad { grid-column: 2; }
+    }
+
+    #perfil {
+        width: min(435px, calc(100% - 24px));
+        padding: 0;
+        background: #fff8fc;
+        border: 2px solid #ecc0d4;
+        box-shadow: 0 18px 45px #65304832;
+    }
+
+    .perfil-cabecera { padding: 17px; background: #f9d4e6; }
+    .perfil-cabecera h2 { margin: 0; color: #822c55; }
+    .perfil-contenido { padding: 18px; }
+    .acciones-cabecera { gap: 7px; }
+
+    @media (max-width: 450px) {
+        .acciones-cabecera > button { padding-inline: 8px; font-size: 14px; }
+    }
+    .icono-perfil {
+        display: inline-grid;
+        width: 42px;
+        min-height: 42px;
+        place-items: center;
+        padding: 0;
+        background: #fce4ef;
+    }
+    .icono-perfil:hover { background: #f8c9de; }
+    .perfil-tarjeta { margin: 0 0 12px; padding: 13px; border: 1px solid var(--borde); border-radius: 15px; background: #fff1f7; }
+    .perfil-identidad { gap: 10px; }
+    .perfil-identidad p { margin: 0; font-size: 13px; }
+    .perfil-avatar { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 50%; background: #993e61; color: white; font-weight: 700; }
+    .perfil-campos { margin: 11px 0; }
+    .perfil-campos div { padding: 7px 0; border-top: 1px solid #edc7d8; }
+    .perfil-campos dt { font-size: 13px; font-weight: 700; }
+    .perfil-campos dd { margin: 1px 0 0; overflow-wrap: anywhere; }
+    #editar-perfil summary { cursor: pointer; color: #852c55; font-weight: 700; text-decoration: underline; }
+    #form-perfil label { display: block; margin: 8px 0 3px; font-size: 14px; font-weight: 700; }
+    #form-perfil input { width: 100%; padding: 8px 10px; border: 1px solid #be89a3; border-radius: 9px; background: white; }
+    #form-perfil button { margin-top: 10px; }
+    #perfil-estado { margin: 0; color: #852c55; font-size: 14px; }
+    #perfil-estado:not(:empty) { margin-top: 8px; }
+    .perfil-campos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 12px;
+    }
+
+    .perfil-campos div:nth-child(2), .perfil-campos div:nth-child(4) {
+        grid-column: 1 / -1;
+    }
+    header .boton-icono {
+        display: inline-grid;
+        justify-items: center;
+        align-content: center;
+        gap: 2px;
+        width: auto;
+        min-height: 52px;
+        padding: 4px 9px;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--vino);
+        font-size: 13px;
+        line-height: 1.15;
+    }
+    header .boton-icono:hover { background: #fce4ef; }
+    .icono-con-conteo { position: relative; display: inline-flex; }
+    header .icono-con-conteo #contador { position: absolute; left: calc(100% - 4px); top: -5px; min-width: 17px; height: 17px; padding: 1px 4px; }
+    .perfil-avatar { overflow: hidden; }
+    .perfil-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    #acciones-foto { gap: 6px 10px; margin: 8px 0; }
+    #acciones-foto label { display: inline-block; margin: 0; cursor: pointer; }
+    #foto-perfil { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #foto-perfil:focus-visible + label { outline: 3px solid var(--vino); outline-offset: 3px; }
+    #rastreo-perfil { margin-top: 14px; padding-top: 10px; border-top: 1px solid #edc7d8; }
+    #rastreo-perfil summary { cursor: pointer; font-weight: 700; color: var(--vino); text-decoration: underline; }
+    #form-rastreo label { display: block; margin: 8px 0 3px; font-size: 14px; font-weight: 700; }
+    #form-rastreo input { width: 100%; padding: 8px 10px; border: 1px solid #be89a3; border-radius: 9px; background: white; }
+    #form-rastreo button { margin-top: 9px; }
+    #resultado-rastreo:not(:empty) { margin-top: 9px; padding: 8px; border-radius: 8px; background: #fff; }
+</style>
+</head>
+
+<body>
+<header>
+    <div class="contenedor fila separada cabecera">
+        <a class="marca" href="principal.html">
+            <img src="mbbeauty.jpg" alt="">
+            Muse Beauty
+        </a>
+
+        <nav aria-label="Menu principal">
+            <a href="principal.html">Inicio</a>
+            <a href="productos.html" aria-current="page">Productos</a>
+            <a href="inspo.html">Inspo</a>
+            <a href="nosotros.html">Sobre nosotros</a>
+            <a href="principal.html#contacto">Contacto</a>
+        </nav>
+
+        <div class="fila acciones-cabecera">
+        <button class="boton-icono" id="abrir-perfil" type="button" aria-label="Mi cuenta" title="Mi cuenta" aria-haspopup="dialog">
+                    <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                        <circle cx="12" cy="8" r="3.25"/>
+                        <path d="M5 20v-1a7 5 0 0 1 14 0v1"/>
+                    </svg>
+                    <span>Mi cuenta</span>
+                </button>
+        <button class="boton-icono" id="abrir-bolsa" type="button">
+            <span class="icono-con-conteo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h3l2.4 11h11.4l2.2-8H6"/>
+                <circle cx="9" cy="19" r="1.4"/>
+                <circle cx="18" cy="19" r="1.4"/>
+            </svg><span id="contador">0</span></span>
+                    <span>Carrito</span>
+                </button>
+        </div>
+    </div>
+</header>
+
+<main class="contenedor">
+    <section class="hero" aria-labelledby="titulo">
+        <img class="foto-hero" src="sisi.jpg" alt="Modelos con distintos estilos de maquillaje">
+
+        <div class="hero-centro">
+            <img src="muselogo-rosa.png" alt="Muse Beauty"
+                 onerror="this.hidden=true;document.getElementById('logo-texto').hidden=false">
+            <strong id="logo-texto" hidden>Muse Beauty</strong>
+            <h1 id="titulo">Maquillaje a tu estilo.</h1>
+            <p>Encuentra maquillaje para todos tus looks.</p>
+            <a class="boton" href="#catalogo">Ver productos</a>
+        </div>
+
+        <img class="foto-hero" src="bibi.jpeg" alt="Brochas y productos de maquillaje rosa">
+    </section>
+
+    <section id="promociones" class="promociones" aria-label="Promociones de muestra">
+        <div class="visor" id="visor">
+            <div id="pista" class="pista">
+                <article class="promo">
+                    <strong>Hasta 20% en productos seleccionados</strong>
+                    <span>Usa el filtro Solo ofertas para ver los descuentos.</span>
+                </article>
+
+                <article class="promo" inert>
+                    <strong>El brillo que va contigo</strong>
+                    <span>Encuentra gloss, tintas y delineadores en Labios.</span>
+                </article>
+
+                <article class="promo" inert>
+                    <strong>Completa tu rutina</strong>
+                    <span>Explora brochas, esponjas y accesorios en Herramientas.</span>
+                </article>
+            </div>
+        </div>
+
+        <button id="anterior" class="borde flecha" type="button" aria-label="Promocion anterior">&lt;</button>
+        <button id="siguiente" class="borde flecha" type="button" aria-label="Promocion siguiente">&gt;</button>
+
+        <div class="fila control-promo">
+            <span id="posicion" aria-live="off">1 de 3</span>
+            <button id="pausa" class="enlace" type="button">Pausar banner</button>
+        </div>
+    </section>
+
+    <section id="catalogo" class="catalogo">
+        <h2>Todos los productos</h2>
+
+        <div class="categorias" role="group" aria-label="Categorias">
+            <button type="button" data-cat="" aria-pressed="true">Todos - 75</button>
+            <button type="button" data-cat="Rostro" aria-pressed="false">Rostro - 15</button>
+            <button type="button" data-cat="Ojos" aria-pressed="false">Ojos - 15</button>
+            <button type="button" data-cat="Labios" aria-pressed="false">Labios - 15</button>
+            <button type="button" data-cat="Cejas" aria-pressed="false">Cejas - 15</button>
+            <button type="button" data-cat="Herramientas" aria-pressed="false">Herramientas - 15</button>
+        </div>
+
+        <div class="busqueda">
+            <div>
+                <label for="buscar">Buscar por producto o marca</label>
+                <input id="buscar" type="search" placeholder="Ej. rubor, Bissu o brocha">
+            </div>
+
+            <div>
+                <label for="orden">Ordenar por</label>
+                <select id="orden">
+                    <option value="">Orden del cat&aacute;logo</option>
+                    <option value="menor">Menor precio</option>
+                    <option value="mayor">Mayor precio</option>
+                    <option value="nombre">Nombre de A a Z</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="fila separada meta">
+            <p id="resultado" role="status"></p>
+            <div class="fila">
+                <label><input id="ofertas" type="checkbox"> Solo ofertas</label>
+                <button id="limpiar" class="enlace" type="button">Limpiar filtros</button>
+            </div>
+        </div>
+
+        <p id="estado" role="status"></p>
+        <div id="productos" class="productos"></div>
+    </section>
+</main>
+
+<footer>
+    <div class="contenedor">
+        <strong>Muse Beauty</strong>
+        <p>Proyecto escolar. Precios y ofertas de demostraci&oacute;n.</p>
+        <a href="principal.html">Volver al inicio</a>
+        <a href="principal.html#contacto">Contacto</a>
+        <a href="fuentes-imagenes.csv" download>Fuentes de las fotos</a>
+    </div>
+</footer>
+
+<dialog id="perfil" aria-labelledby="titulo-perfil">
+    <div class="fila separada perfil-cabecera">
+        <h2 id="titulo-perfil">Mi perfil</h2>
+        <form method="dialog"><button class="borde" type="submit">Cerrar</button></form>
+    </div>
+    <div class="perfil-contenido">
+            <div class="perfil-tarjeta">
+                <div class="fila perfil-identidad">
+                    <span class="perfil-avatar" id="perfil-avatar" aria-hidden="true">MB</span>
+                    <div>
+                        <strong id="perfil-nombre"></strong>
+                        <p>Cuenta de muestra</p>
+                    </div>
+                </div>
+                        <div id="acciones-foto" class="fila" hidden>
+            <input id="foto-perfil" type="file" accept="image/jpeg,image/png,image/webp">
+            <label for="foto-perfil" class="enlace">Cambiar foto</label>
+            <button id="quitar-foto" class="enlace" type="button" hidden>Quitar foto</button>
+        </div>
+<dl class="perfil-campos">
+                    <div><dt>Nombre</dt><dd id="perfil-nombre-dato"></dd></div>
+                    <div><dt>Correo electr&oacute;nico</dt><dd id="perfil-correo"></dd></div>
+                    <div><dt>Tel&eacute;fono</dt><dd id="perfil-telefono"></dd></div>
+        <div><dt>Direcci&oacute;n de entrega</dt><dd id="perfil-direccion"></dd></div>
+        <div><dt>Ciudad</dt><dd id="perfil-ciudad"></dd></div>
+        <div><dt>Estado</dt><dd id="perfil-region"></dd></div>
+        <div><dt>C&oacute;digo postal</dt><dd id="perfil-cp"></dd></div>
+        <div><dt>Pa&iacute;s</dt><dd id="perfil-pais"></dd></div>
+                </dl>
+                <p id="perfil-ejemplo">Los campos sin completar muestran datos ficticios de ejemplo.</p>
+    <details id="editar-perfil">
+                    <summary>Editar perfil</summary>
+                    <form id="form-perfil">
+                        <label for="editar-nombre">Nombre ficticio</label>
+                        <input id="editar-nombre" name="nombre" maxlength="100" autocomplete="off" required>
+                        <label for="editar-correo">Correo de contacto ficticio</label>
+            <input id="editar-correo" name="contacto" type="email" autocomplete="off">
+            <label for="editar-telefono">Tel&eacute;fono ficticio</label>
+                        <input id="editar-telefono" name="telefono" type="tel" maxlength="30" autocomplete="off" placeholder="55 0000 0000">
+                                    <label for="editar-direccion">Direcci&oacute;n ficticia</label>
+            <input id="editar-direccion" name="direccion" maxlength="140" autocomplete="off">
+            <label for="editar-ciudad">Ciudad</label>
+            <input id="editar-ciudad" name="ciudad" maxlength="70" autocomplete="off">
+            <label for="editar-region">Estado</label>
+            <input id="editar-region" name="region" maxlength="70" autocomplete="off">
+            <label for="editar-cp">C&oacute;digo postal de muestra (5 d&iacute;gitos)</label>
+            <input id="editar-cp" name="cp" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" autocomplete="off">
+            <label for="editar-pais">Pa&iacute;s</label>
+            <input id="editar-pais" name="pais" maxlength="70" autocomplete="off">
+            <button type="submit" class="boton">Guardar cambios</button>
+                    </form>
+                </details>
+                        <details id="rastreo-perfil">
+            <summary>Rastrea tu pedido</summary>
+            <form id="form-rastreo">
+                <p>Consulta el &uacute;ltimo pedido de muestra de esta pesta&ntilde;a. Para probar, usa <strong>demo@example.com</strong> y <strong>MUSE-DEMO</strong>.</p>
+                <label for="rastreo-correo">Correo del pedido</label>
+                <input id="rastreo-correo" type="email" name="correo" autocomplete="off" required>
+                <label for="rastreo-numero">N&uacute;mero de pedido</label>
+                <input id="rastreo-numero" name="numero" maxlength="32" placeholder="MUSE-DEMO" autocomplete="off" required>
+                <button class="boton" type="submit">Rastrear</button>
+                <p id="resultado-rastreo" role="status"></p>
+            </form>
+        </details>
+<p id="perfil-estado" role="status"></p>
+            </div>
+            <div id="perfil-con-sesion" hidden>
+            <button id="perfil-salir" class="borde" type="button">Cerrar sesi&oacute;n</button>
+        </div>
+        <div id="perfil-sin-sesion" hidden>
+            <p>Est&aacute;s viendo un perfil de ejemplo. Inicia sesi&oacute;n para editar tus datos ficticios.</p>
+            <a class="boton" href="principal.html?volver=productos">Iniciar sesi&oacute;n</a>
+        </div>
+    </div>
+</dialog>
+
+<dialog id="bolsa" aria-labelledby="titulo-bolsa">
+    <div class="fila separada carrito-cabecera">
+        <h2 id="titulo-bolsa">Tu carrito</h2>
+
+        <form method="dialog">
+            <button class="borde" type="submit">Cerrar</button>
+        </form>
+    </div>
+
+    <div id="lista-bolsa"></div>
+    <div class="carrito-resumen">
+        <p id="subtotal" role="status"></p>
+        <p id="aviso-bolsa" role="status"></p>
+        <a id="ir-pago" class="boton" href="pago.html" hidden>Continuar al pedido</a>
+    </div>
+</dialog>
+
+<template id="foto-carrito">
+    <div class="carrito-foto">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <circle cx="9" cy="9" r="1.5"/>
+            <path d="m4 17 5-4 3 2 4-5 4 4"/>
+        </svg>
+        <img decoding="async" alt="" hidden>
+    </div>
+</template>
+
+<template id="tarjeta">
+    <article class="producto">
+        <div class="foto">
+            <span class="respaldo" aria-hidden="true">Muse Beauty</span>
+            <img loading="lazy" alt="">
+            <span class="descuento" hidden></span>
+        </div>
+
+        <div class="info">
+            <p class="tipo"></p>
+            <h3></h3>
+            <p class="detalle"></p>
+            <p class="precios"><del hidden></del><span class="precio"></span></p>
+            <button class="boton" type="button">Agregar al carrito</button>
+        </div>
+    </article>
+</template>
+
+<script>
+    // Formato: codigo | nombre | marca | categoria | precio | precio anterior | foto opcional.
+    const datos = `
+rostro-01|Fit Me Powder|Maybelline|Rostro|199|0|polvo.jpg
+rostro-02|Rubor Compacto|Bissu|Rostro|89|109|ruborbissu1.jpg
+rostro-03|Make It Last|Milani|Rostro|299|0|fijador.jpg
+rostro-04|Baked Blush|Milani|Rostro|249|0|bakedblush1.jpg
+rostro-05|Flawless Concealer|Beauty Creations|Rostro|149|0|correctorflawless1.jpg
+rostro-06|Victor Guadarrama - Yo Soy Eyes and Face Palette|Beauty Creations|Rostro|369|0
+rostro-07|BeBella Fairy Dust Highlighter Stick|Beauty Creations|Rostro|79|99
+rostro-08|Oh Deer Christmas Shadow and Face Palette|Beauty Creations|Rostro|199|0
+rostro-09|Rosy McMichael Vol. 3 Sunset Dream Blushes|Beauty Creations|Rostro|309|0
+rostro-10|Flawless Stay Aerosol Mist|Beauty Creations|Rostro|199|0
+rostro-11|Special Delivery 9 Color Face Palette|Beauty Creations|Rostro|169|0
+rostro-12|Holiday Sweetheart Blush Quad|Beauty Creations|Rostro|169|0
+rostro-13|Winter Glow Highlighter Quad|Beauty Creations|Rostro|169|0
+rostro-14|Coraline Cute As A Button Dual Shade Cream Blush|Beauty Creations|Rostro|149|186
+rostro-15|Coraline Mother's Web Face Palette|Beauty Creations|Rostro|239|0
+ojos-01|Sky High|Maybelline|Ojos|219|0|mascarasky.jpg
+ojos-02|Mascara de pestanas|Essence|Ojos|129|159|mascaraessence1.jpg
+ojos-03|Mascara Prosa|Prosa|Ojos|69|0|mascaraprosa.jpg
+ojos-04|Cry Baby|ColourPop|Ojos|139|0
+ojos-05|Berry Much So|ColourPop|Ojos|599|0
+ojos-06|Liked Christmas a Lot|ColourPop|Ojos|269|0
+ojos-07|Dear Santa BFF Creme Gel Liner Kit|ColourPop|Ojos|199|249
+ojos-08|A Very Mickey Christmas Eyeshadow Palette|ColourPop|Ojos|419|0
+ojos-09|Fallen Eyeshadow Palette|ColourPop|Ojos|389|0
+ojos-10|Angel and Villain 24 Pan Eyeshadow Palette|ColourPop|Ojos|509|0
+ojos-11|Aurora Struck|ColourPop|Ojos|599|0
+ojos-12|Pallet Town|ColourPop|Ojos|509|0
+ojos-13|Leafeon|ColourPop|Ojos|189|0
+ojos-14|Glaceon|ColourPop|Ojos|189|236
+ojos-15|Eeveelution|ColourPop|Ojos|409|0
+labios-01|Gloss labial|Italia Deluxe|Labios|99|119|glossitalia1.jpg
+labios-02|Gloss NYX|NYX|Labios|159|0|nyxgloss1.jpg
+labios-03|Kind Cinderella|ColourPop|Labios|199|0
+labios-04|Sweet Snow White|ColourPop|Labios|199|0
+labios-05|Fearless Moana|ColourPop|Labios|199|0
+labios-06|Dreaming Aurora|ColourPop|Labios|199|0
+labios-07|Daring Jasmine|ColourPop|Labios|199|249
+labios-08|Thing 2 Lip Kit|ColourPop|Labios|239|0
+labios-09|Thing 1 Lip Kit|ColourPop|Labios|239|0
+labios-10|Under the Mistletoe|ColourPop|Labios|199|0
+labios-11|Christmas Kisses|ColourPop|Labios|199|0
+labios-12|Oh Jolly More Holly Lip Kit|ColourPop|Labios|269|0
+labios-13|Be Merry and Bright Lip Kit|ColourPop|Labios|269|0
+labios-14|The Valley|ColourPop|Labios|259|324
+labios-15|Sweet Mood|ColourPop|Labios|259|0
+cejas-01|AOA Clear Lash and Brow Mascara|Shop Miss A|Cejas|49|0
+cejas-02|AOA Pro Brow Perfection Pencil|Shop Miss A|Cejas|69|0
+cejas-03|a2o Lab Nano Brow Pencil|Shop Miss A|Cejas|49|0
+cejas-04|a2o Lab Lash and Brow Clear Mascara|Shop Miss A|Cejas|49|0
+cejas-05|AOA Dual Brow Comb and Spoolie|Shop Miss A|Cejas|49|0
+cejas-06|AOA Dual Brow Multi-Tool Spoolie and Spatula|Shop Miss A|Cejas|49|0
+cejas-07|AOA Foldable Eyelash and Brow Comb|Shop Miss A|Cejas|49|61
+cejas-08|AOA Eyebrow Templates|Shop Miss A|Cejas|49|0
+cejas-09|AOA Sculpting Brow Pencil|Shop Miss A|Cejas|49|0
+cejas-10|AOA Curved Grooming Beauty Scissors|Shop Miss A|Cejas|49|0
+cejas-11|AOA Magical Girl Brow Lift Sculpting Wax|Shop Miss A|Cejas|49|0
+cejas-12|AOA Tinted Brow Fix Gel|Shop Miss A|Cejas|49|0
+cejas-13|AOA Easy Brow Styler|Shop Miss A|Cejas|49|0
+cejas-14|AOA Dual Brow Definer Pencil|Shop Miss A|Cejas|49|61
+cejas-15|AOA Easy Brow Gel|Shop Miss A|Cejas|49|0
+herramientas-01|Vegan Brush 8 Piece Set|Beauty Creations|Herramientas|489|0
+herramientas-02|BeBella Round Contour Brush|Beauty Creations|Herramientas|49|0
+herramientas-03|Oh Deer Holly Jolly Blender Set|Beauty Creations|Herramientas|99|0
+herramientas-04|BeBella Double-Ended Angled Brush|Beauty Creations|Herramientas|79|0
+herramientas-05|Powder and Cream Complexion Brush Set|Beauty Creations|Herramientas|199|0
+herramientas-06|A Cherry Mini Travel 10 Piece Brush Set|Beauty Creations|Herramientas|309|0
+herramientas-07|Coraline One Eye Open Eyelash Curler|Beauty Creations|Herramientas|99|124
+herramientas-08|Sweet Daisy 24 Piece Makeup Brush Set|Beauty Creations|Herramientas|539|0
+herramientas-09|Hey Honey 24 Piece Makeup Brush Set|Beauty Creations|Herramientas|539|0
+herramientas-10|Dual Ended Powder and Cream Contour Brush|Beauty Creations|Herramientas|139|0
+herramientas-11|Eyelash Applicator|Beauty Creations|Herramientas|49|0
+herramientas-12|Eyelash Curler and Tweezer Set Rose Gold|Beauty Creations|Herramientas|99|0
+herramientas-13|Puff Puff Set|Beauty Creations|Herramientas|169|0
+herramientas-14|Feeling Envy 24 Piece Makeup Brush Set|Beauty Creations|Herramientas|539|674
+herramientas-15|Hot Girl 24 Piece Makeup Brush Set|Beauty Creations|Herramientas|539|0
+    `;
+
+    const id = nombre => document.getElementById(nombre);
+
+    const productos = datos.trim().split('\n').map(linea => {
+        const [codigo, nombre, marca, categoria, precio, anterior, foto] = linea.trim().split('|');
+
+        return {
+            id: codigo,
+            nombre,
+            marca: marca === 'Bissu' ? 'Biss\u00fa' : marca,
+            categoria,
+            precio: Number(precio),
+            anterior: Number(anterior),
+            imagen: foto || 'muse-productos/' + codigo + '.webp'
+        };
+    });
+
+    const normalizar = texto => texto.normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+    const formato = new Intl.NumberFormat('es-MX', {
+        style: 'currency',
+        currency: 'MXN',
+        maximumFractionDigits: 0
+    });
+
+    const dinero = valor => formato.format(valor) + ' MXN';
+    const botonesCategoria = Array.from(document.querySelectorAll('[data-cat]'));
+    const parametros = new URLSearchParams(location.search);
+
+    let categoria = botonesCategoria.find(boton =>
+        normalizar(boton.dataset.cat) === normalizar(parametros.get('categoria') || '')
+    )?.dataset.cat || '';
+
+    id('buscar').value = parametros.get('marca') || '';
+
+    function descripcion(producto) {
+        const nombre = normalizar(producto.nombre);
+
+        if (/rubor|blush/.test(nombre)) return 'Da color a las mejillas.';
+        if (/gloss/.test(nombre)) return 'Brillo para usar solo o sobre otro labial.';
+        if (/highlighter/.test(nombre)) return 'Iluminador para resaltar partes del rostro.';
+        if (/concealer/.test(nombre)) return 'Corrector para aplicar en zonas puntuales.';
+        if (/brush/.test(nombre)) return 'Para aplicar o difuminar maquillaje.';
+
+        const usos = {
+            Rostro: 'Para completar tu maquillaje de rostro.',
+            Ojos: 'Para dar color o definir tus ojos.',
+            Labios: 'Para dar color o brillo a tus labios.',
+            Cejas: 'Para peinar, rellenar o definir las cejas.',
+            Herramientas: 'Accesorio para tu rutina de maquillaje.'
+        };
+
+        return usos[producto.categoria];
+    }
+
+    // Respaldo original de las fotos que vienen en muse-productos.
+    const fotosEnInternet = {
+        "rostro-06": "https://cdn.shopify.com/s/files/1/1406/2336/files/victor-guadarrama-x-beauty-creations-eyes-face-palette-yo-soy-beauty-creations-bcvg-sp-7218773.png?width=640",
+        "rostro-07": "https://cdn.shopify.com/s/files/1/1406/2336/files/GRAYBGFORECOMM_1_94921767-c55e-4db2-a4ae-4b1ff478598e.png?width=640",
+        "rostro-08": "https://cdn.shopify.com/s/files/1/1406/2336/files/oh-deer-christmas-shadow-face-palette-face-beauty-creations-bcrc-fp-5777819.jpg?width=640",
+        "rostro-09": "https://cdn.shopify.com/s/files/1/1406/2336/files/the-artists-kit-rosy-mcmichael-x-beauty-creations-bundle-beauty-creations-6274528.jpg?width=640",
+        "rostro-10": "https://cdn.shopify.com/s/files/1/1406/2336/files/flawless-stay-aerosol-mists-face-beauty-creations-ssa-m-4774346.jpg?width=640",
+        "rostro-11": "https://cdn.shopify.com/s/files/1/1406/2336/files/xmas-2026-special-delivery-9-color-face-palette-face-beauty-creations-xm26-sd-5015248.jpg?width=640",
+        "rostro-12": "https://cdn.shopify.com/s/files/1/1406/2336/files/xmas-2026-holiday-sweetheart-blush-quad-blush-beauty-creations-xm26-hs-2348332.jpg?width=640",
+        "rostro-13": "https://cdn.shopify.com/s/files/1/1406/2336/files/xmas-2026-winter-glow-highlighter-quad-face-beauty-creations-xm26-wg-8478472.jpg?width=640",
+        "rostro-14": "https://cdn.shopify.com/s/files/1/1406/2336/files/coraline-full-collection-bundle-bundle-beauty-creations-9012575.jpg?width=640",
+        "rostro-15": "https://cdn.shopify.com/s/files/1/1406/2336/files/coraline-full-collection-bundle-bundle-beauty-creations-8814970.jpg?width=640",
+        "ojos-04": "https://cdn.shopify.com/s/files/1/1338/0845/files/CremeGelLiner_Crybaby_MacroTip.jpg?width=640",
+        "ojos-05": "https://cdn.shopify.com/s/files/1/1338/0845/files/BerryMuchSo_EyeshadowPalette_ProductStylized.jpg?width=640",
+        "ojos-06": "https://cdn.shopify.com/s/files/1/1338/0845/files/Kit-LikedChristmasALot_00461_75fe9a29-0b61-4050-934a-822cb7c5709c.jpg?width=640",
+        "ojos-07": "https://cdn.shopify.com/s/files/1/1338/0845/files/MickeyandMinnieHoliday_CGLKit_DearSanta_ProductStylized_Red.jpg?width=640",
+        "ojos-08": "https://cdn.shopify.com/s/files/1/1338/0845/files/MickeyandMinnieHoliday_EyeshadowPalette_AVeryMickeyChristmas_Product_Stylized_b22e68a9-8526-4dd6-9f7f-355bd9c76733.jpg?width=640",
+        "ojos-09": "https://cdn.shopify.com/s/files/1/1338/0845/files/Fallen_Palette_Stylized_color_corrected.jpg?width=640",
+        "ojos-10": "https://cdn.shopify.com/s/files/1/1338/0845/files/BT21_EyeshadowPalette_AngelandVillain_ProductStylized.jpg?width=640",
+        "ojos-11": "https://cdn.shopify.com/s/files/1/1338/0845/files/Aurora-Struck-Palette-Into-with-UC.jpg?width=640",
+        "ojos-12": "https://cdn.shopify.com/s/files/1/1338/0845/files/EyePalette-PalletTown-Into-with-UC.jpg?width=640",
+        "ojos-13": "https://cdn.shopify.com/s/files/1/1338/0845/files/ColourpopxPokemon_Eevee_BFFLiquidLiner_Leafeon_Product_Stylized.jpg?width=640",
+        "ojos-14": "https://cdn.shopify.com/s/files/1/1338/0845/files/ColourpopxPokemon_Eevee_BFFLiquidLiner_Glaceon_Product_Stylized.jpg?width=640",
+        "ojos-15": "https://cdn.shopify.com/s/files/1/1338/0845/files/ColourpopxPokemon_Eevee_EyeshadowPalette_Eeveelution_Product_Stylized.jpg?width=640",
+        "labios-03": "https://cdn.shopify.com/s/files/1/1338/0845/files/DisneyPrincess2.0_KindCinderella_ProductStylized.jpg?width=640",
+        "labios-04": "https://cdn.shopify.com/s/files/1/1338/0845/files/DisneyPrincess2.0_SweetSnowWhite_ProductStylized.jpg?width=640",
+        "labios-05": "https://cdn.shopify.com/s/files/1/1338/0845/files/DisneyPrincess2.0_FearlessMoana_ProductStylized.jpg?width=640",
+        "labios-06": "https://cdn.shopify.com/s/files/1/1338/0845/files/DisneyPrincess2.0_DreamingAurora_ProductStylized.jpg?width=640",
+        "labios-07": "https://cdn.shopify.com/s/files/1/1338/0845/files/DisneyPrincess2.0_DaringJasmine_ProductStylized.jpg?width=640",
+        "labios-08": "https://cdn.shopify.com/s/files/1/1338/0845/files/CatintheHat_LipKit_Thing2_ProductStylized.jpg?width=640",
+        "labios-09": "https://cdn.shopify.com/s/files/1/1338/0845/files/CatintheHat_LipKit_Thing1_ProductStylized.jpg?width=640",
+        "labios-10": "https://cdn.shopify.com/s/files/1/1338/0845/files/MickeyandMinnieHoliday_LipGloss_UndertheMistletoe_ProductStylized_Red.jpg?width=640",
+        "labios-11": "https://cdn.shopify.com/s/files/1/1338/0845/files/MickeyandMinnieHoliday_LipGloss_ChristmasKisses_ProductStylized_Red.jpg?width=640",
+        "labios-12": "https://cdn.shopify.com/s/files/1/1338/0845/files/MickeyandMinnieHoliday_LipKit_OhJollyMoreHolly_ProductStylized_Red_fc67e31e-3928-4c75-b6b5-c7a420af0716_1.jpg?width=640",
+        "labios-13": "https://cdn.shopify.com/s/files/1/1338/0845/files/MickeyandMinnieHoliday_LipKit_BeMerryandBright_ProductStylized_Red_1_1.jpg?width=640",
+        "labios-14": "https://cdn.shopify.com/s/files/1/1338/0845/files/SuperStain_TheValley_ProductStylized.jpg?width=640",
+        "labios-15": "https://cdn.shopify.com/s/files/1/1338/0845/files/SuperStain_SweetMood_ProductStylized.jpg?width=640",
+        "cejas-01": "https://cdn.shopify.com/s/files/1/0882/6874/files/Clear-Lash-Brow-Mascara-1.jpg?width=640",
+        "cejas-02": "https://cdn.shopify.com/s/files/1/0882/6874/files/Brow-Perfection-Pencil-1.jpg?width=640",
+        "cejas-03": "https://cdn.shopify.com/s/files/1/0882/6874/files/Nano-Brow-Pencil-1.jpg?width=640",
+        "cejas-04": "https://cdn.shopify.com/s/files/1/0882/6874/files/ClearMascara-Slides.jpg?width=640",
+        "cejas-05": "https://cdn.shopify.com/s/files/1/0882/6874/files/aoa-3289-dual-brow-comb_spoolie.jpg?width=640",
+        "cejas-06": "https://cdn.shopify.com/s/files/1/0882/6874/files/aoa-3288-dual-brow-multi-tool.jpg?width=640",
+        "cejas-07": "https://cdn.shopify.com/s/files/1/0882/6874/files/foldable-eyelash_brow-comb.jpg?width=640",
+        "cejas-08": "https://cdn.shopify.com/s/files/1/0882/6874/files/eyebrow-templates.jpg?width=640",
+        "cejas-09": "https://cdn.shopify.com/s/files/1/0882/6874/files/sculpting-brow-pencil.jpg?width=640",
+        "cejas-10": "https://cdn.shopify.com/s/files/1/0882/6874/files/AOA-beauty-scissors_d78a0e52-a411-406e-8152-f54154deedcc.jpg?width=640",
+        "cejas-11": "https://cdn.shopify.com/s/files/1/0882/6874/files/MG_Brow_wax_9a9403f1-7293-4488-8b82-6c2cb722d9ca.jpg?width=640",
+        "cejas-12": "https://cdn.shopify.com/s/files/1/0882/6874/files/a_tinted-brow-fix-gel_892484a3-9e70-4076-8cfd-1a677ef324ef.jpg?width=640",
+        "cejas-13": "https://cdn.shopify.com/s/files/1/0882/6874/files/pawpaw-easy-brow-styler_7fc185d7-cd12-44e7-8f90-58d09236e865.jpg?width=640",
+        "cejas-14": "https://cdn.shopify.com/s/files/1/0882/6874/files/AOAA_DualBrowDefiner.jpg?width=640",
+        "cejas-15": "https://cdn.shopify.com/s/files/1/0882/6874/files/AOAEasyBrowGel_fbbd5733-f617-465f-9044-c9bd9ba7adf1.jpg?width=640",
+        "herramientas-01": "https://cdn.shopify.com/s/files/1/1406/2336/files/beauty-creations-vegan-brush-8-piece-brush-set.jpg?width=640",
+        "herramientas-02": "https://cdn.shopify.com/s/files/1/1406/2336/files/shader-brush-bebella-makeup-brushes-beauty-creations-ng301-3903347.jpg?width=640",
+        "herramientas-03": "https://cdn.shopify.com/s/files/1/1406/2336/files/oh-deer-holly-jolly-blender-set-accesories-beauty-creations-bcrc-bbs-8726025.jpg?width=640",
+        "herramientas-04": "https://cdn.shopify.com/s/files/1/1406/2336/files/shader-brush-bebella-makeup-brushes-beauty-creations-ng301-4133620.jpg?width=640",
+        "herramientas-05": "https://cdn.shopify.com/s/files/1/1406/2336/files/beauty-creations-powder-cream-complexion-brush-set-accessories-beauty-creations-tj-bs3-3575276.jpg?width=640",
+        "herramientas-06": "https://cdn.shopify.com/s/files/1/1406/2336/files/xmas-2026-a-cherry-sweet-holiday-mini-travel-10pc-brush-set-brushes-beauty-creations-xm26-csh-7310317.jpg?width=640",
+        "herramientas-07": "https://cdn.shopify.com/s/files/1/1406/2336/files/coraline-full-collection-bundle-bundle-beauty-creations-2671897.jpg?width=640",
+        "herramientas-08": "https://cdn.shopify.com/s/files/1/1406/2336/files/sweet-daisy-24-pc-brush-set-brushes-beauty-creations-bs-sd-7033600.jpg?width=640",
+        "herramientas-09": "https://cdn.shopify.com/s/files/1/1406/2336/files/hey-honey-24-pc-brush-set-brushes-beauty-creations-bs-hh-7850457.jpg?width=640",
+        "herramientas-10": "https://cdn.shopify.com/s/files/1/1406/2336/files/dual-ended-powder-cream-contour-brush-accessories-beauty-creations-tj-bs1-3411072.jpg?width=640",
+        "herramientas-11": "https://cdn.shopify.com/s/files/1/1406/2336/files/eyelash-applicator-eyes-beauty-creations-ela-pkrg-8526593.jpg?width=640",
+        "herramientas-12": "https://cdn.shopify.com/s/files/1/1406/2336/files/eyelash-curler-tweezer-set-rose-gold-beauty-creations-9453510.jpg?width=640",
+        "herramientas-13": "https://cdn.shopify.com/s/files/1/1406/2336/files/puff-puff-set-accessories-beauty-creations-vpp02-6647187.jpg?width=640",
+        "herramientas-14": "https://cdn.shopify.com/s/files/1/1406/2336/files/feeling-envy-24-pc-brush-set-accessories-beauty-creations-bsfe-1534171.png?width=640",
+        "herramientas-15": "https://cdn.shopify.com/s/files/1/1406/2336/files/hot-girl-24-pc-brush-set-accessories-beauty-creations-bshg-3128965.png?width=640"
+    };
+
+    function cargarFoto(imagen, respaldo, rutas) {
+        const disponibles = [...new Set(rutas.filter(ruta =>
+            typeof ruta === 'string' && ruta.trim()
+        ))];
+
+        function intentarSiguiente() {
+            const ruta = disponibles.shift();
+
+            if (ruta) {
+                imagen.src = ruta;
+            } else {
+                imagen.hidden = true;
+                respaldo.removeAttribute('hidden');
+            }
+        }
+
+        imagen.hidden = false;
+        imagen.style.visibility = 'hidden';
+        imagen.addEventListener('load', () => {
+            imagen.style.visibility = '';
+            respaldo.setAttribute('hidden', '');
+        });
+        imagen.addEventListener('error', intentarSiguiente);
+        intentarSiguiente();
+    }
+
+    function buscarProductoDelCarrito(item) {
+        const coincideId = productos.find(producto => producto.id === item.id);
+        if (coincideId) return coincideId;
+
+        const simplificar = texto => normalizar(texto).replace(/[^a-z0-9]+/g, ' ').trim();
+        const nombre = simplificar(item.nombre);
+        const candidatos = productos.filter(producto =>
+            simplificar(producto.marca + ' ' + producto.nombre) === nombre ||
+            simplificar(producto.nombre) === nombre
+        );
+
+        return candidatos.length === 1 ? candidatos[0] : undefined;
+    }
+
+    function crearTarjeta(producto) {
+        const tarjeta = id('tarjeta').content.cloneNode(true);
+        const imagen = tarjeta.querySelector('img');
+        const respaldo = tarjeta.querySelector('.respaldo');
+        const boton = tarjeta.querySelector('button');
+
+        imagen.alt = producto.nombre;
+        cargarFoto(imagen, respaldo, [producto.imagen, fotosEnInternet[producto.id]]);
+
+        tarjeta.querySelector('.tipo').textContent = producto.marca + ' / ' + producto.categoria;
+        tarjeta.querySelector('h3').textContent = producto.nombre;
+        tarjeta.querySelector('.detalle').textContent = descripcion(producto);
+        tarjeta.querySelector('.precio').textContent = dinero(producto.precio);
+
+        if (producto.anterior > producto.precio) {
+            const rebaja = Math.round(100 * (producto.anterior - producto.precio) / producto.anterior);
+            const etiqueta = tarjeta.querySelector('.descuento');
+            const antes = tarjeta.querySelector('del');
+
+            etiqueta.textContent = '-' + rebaja + '%';
+            etiqueta.hidden = false;
+            antes.textContent = dinero(producto.anterior);
+            antes.hidden = false;
+        }
+
+        boton.setAttribute('aria-label', 'Agregar ' + producto.nombre + ' al carrito');
+        boton.addEventListener('click', () => agregar(producto, boton));
+
+        return tarjeta;
+    }
+
+    function mostrarProductos() {
+        const palabras = normalizar(id('buscar').value).split(/\s+/).filter(Boolean);
+        const orden = id('orden').value;
+        const oferta = id('ofertas').checked;
+
+        const visibles = productos.filter(producto => {
+            const texto = normalizar(producto.nombre + ' ' + producto.marca + ' ' + producto.categoria + ' ' + descripcion(producto));
+
+            return (!categoria || producto.categoria === categoria)
+                && (!oferta || producto.anterior > producto.precio)
+                && palabras.every(palabra => texto.includes(palabra));
+        });
+
+        if (orden === 'menor') visibles.sort((a, b) => a.precio - b.precio);
+        if (orden === 'mayor') visibles.sort((a, b) => b.precio - a.precio);
+        if (orden === 'nombre') visibles.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+        botonesCategoria.forEach(boton => {
+            boton.setAttribute('aria-pressed', String(boton.dataset.cat === categoria));
+        });
+
+        id('resultado').textContent = visibles.length
+            ? visibles.length + (visibles.length === 1 ? ' producto' : ' productos')
+            : 'No se encontraron productos con esos filtros.';
+
+        id('productos').replaceChildren(...visibles.map(crearTarjeta));
+    }
+
+    botonesCategoria.forEach(boton => {
+        boton.addEventListener('click', () => {
+            categoria = boton.dataset.cat;
+            mostrarProductos();
+        });
+    });
+
+    id('buscar').addEventListener('input', mostrarProductos);
+    id('orden').addEventListener('change', mostrarProductos);
+    id('ofertas').addEventListener('change', mostrarProductos);
+
+    id('limpiar').addEventListener('click', () => {
+        categoria = '';
+        id('buscar').value = '';
+        id('orden').value = '';
+        id('ofertas').checked = false;
+        mostrarProductos();
+    });
+
+    // La portada y pago.html usan la misma bolsa.
+    const claveBolsa = 'museCarrito';
+    let bolsa = [];
+    let guardadoDisponible = true;
+
+    function leerBolsa() {
+        try {
+            const guardada = JSON.parse(localStorage.getItem(claveBolsa) || '[]');
+
+            bolsa = Array.isArray(guardada) ? guardada.filter(item =>
+                item && typeof item.nombre === 'string' &&
+                Number.isInteger(item.cantidad) && item.cantidad > 0 &&
+                Number.isFinite(item.precio) && item.precio >= 0
+            ) : [];
+        } catch {
+            bolsa = [];
+        }
+    }
+
+    function guardarBolsa() {
+        try {
+            localStorage.setItem(claveBolsa, JSON.stringify(bolsa));
+            guardadoDisponible = true;
+        } catch {
+            guardadoDisponible = false;
+        }
+
+        mostrarBolsa();
+    }
+
+    function agregar(producto, boton) {
+        const existente = bolsa.find(item => item.id === producto.id);
+
+        if (existente) {
+            existente.cantidad++;
+        } else {
+            bolsa.push({
+                id: producto.id,
+                nombre: producto.marca + ' - ' + producto.nombre,
+                precio: producto.precio,
+                imagen: producto.imagen,
+                cantidad: 1
+            });
+        }
+
+        guardarBolsa();
+
+        id('estado').textContent = guardadoDisponible
+            ? producto.nombre + ' se agreg\u00f3 al carrito.'
+            : 'El navegador no pudo guardar tu carrito.';
+
+        boton.textContent = 'Agregado';
+        setTimeout(() => { boton.textContent = 'Agregar al carrito'; }, 1100);
+    }
+
+    function cambiarCantidad(indice, cambio) {
+        bolsa[indice].cantidad += cambio;
+
+        if (bolsa[indice].cantidad === 0) bolsa.splice(indice, 1);
+
+        guardarBolsa();
+
+        const filas = id('lista-bolsa').querySelectorAll('.articulo-bolsa');
+        const fila = filas[Math.min(indice, filas.length - 1)];
+        const siguiente = fila?.querySelector(cambio > 0 ? '.sumar' : '.restar')
+            || id('bolsa').querySelector('form button');
+
+        siguiente.focus();
+    }
+
+    function mostrarBolsa() {
+        const cantidad = bolsa.reduce((total, item) => total + item.cantidad, 0);
+        const subtotal = bolsa.reduce((total, item) => total + item.precio * item.cantidad, 0);
+
+        id('contador').textContent = cantidad;
+        id('subtotal').textContent = cantidad ? 'Subtotal: ' + dinero(subtotal) : 'Tu carrito est\u00e1 vac\u00edo.';
+        id('ir-pago').hidden = !cantidad || !guardadoDisponible;
+        id('aviso-bolsa').textContent = guardadoDisponible ? '' : 'El navegador no pudo guardar el carrito para continuar.';
+
+        const filas = bolsa.map((item, indice) => {
+            const fila = document.createElement('div');
+            const foto = id('foto-carrito').content.cloneNode(true);
+            const imagen = foto.querySelector('img');
+            const respaldo = foto.querySelector('svg');
+            const detalle = document.createElement('div');
+            const nombre = document.createElement('strong');
+            const precio = document.createElement('small');
+            const controles = document.createElement('div');
+            const restar = document.createElement('button');
+            const numero = document.createElement('span');
+            const sumar = document.createElement('button');
+
+            fila.className = 'articulo-bolsa';
+            const producto = buscarProductoDelCarrito(item);
+            imagen.alt = item.nombre;
+
+            const rutaGuardada = typeof item.imagen === 'string'
+                && /^(?:muse-productos\/)?[a-z0-9-]+\.(?:jpe?g|webp|png)$/i.test(item.imagen)
+                ? item.imagen
+                : null;
+
+            cargarFoto(imagen, respaldo, [
+                producto?.imagen,
+                rutaGuardada,
+                fotosEnInternet[producto?.id]
+            ]);
+
+            detalle.className = 'carrito-datos';
+            nombre.textContent = item.nombre;
+            precio.textContent = dinero(item.precio * item.cantidad);
+            detalle.append(nombre, precio);
+            controles.className = 'fila carrito-cantidad';
+
+            restar.className = 'borde cantidad restar';
+            restar.type = 'button';
+            restar.textContent = '-';
+            restar.setAttribute('aria-label', 'Quitar uno de ' + item.nombre);
+            restar.addEventListener('click', () => cambiarCantidad(indice, -1));
+
+            numero.textContent = item.cantidad;
+
+            sumar.className = 'borde cantidad sumar';
+            sumar.type = 'button';
+            sumar.textContent = '+';
+            sumar.setAttribute('aria-label', 'Agregar uno de ' + item.nombre);
+            sumar.addEventListener('click', () => cambiarCantidad(indice, 1));
+
+            controles.append(restar, numero, sumar);
+            fila.append(foto, detalle, controles);
+
+            return fila;
+        });
+
+        id('lista-bolsa').replaceChildren(...filas);
+    }
+
+    id('abrir-bolsa').addEventListener('click', () => {
+        mostrarBolsa();
+        id('bolsa').showModal();
+        programarBanner();
+    });
+
+    window.addEventListener('storage', evento => {
+        if (evento.key === claveBolsa || evento.key === null) {
+            leerBolsa();
+            mostrarBolsa();
+        }
+    });
+
+    window.addEventListener('pageshow', evento => {
+        if (evento.persisted) {
+            leerBolsa();
+            mostrarBolsa();
+        }
+    });
+
+    // Banner automatico con flechas y pausa.
+    const promociones = id('promociones');
+    const diapositivas = Array.from(document.querySelectorAll('.promo'));
+    const movimiento = matchMedia('(prefers-reduced-motion: reduce)');
+
+    let actual = 0;
+    let pausado = movimiento.matches;
+    let encima = false;
+    let temporizador;
+    let toque = null;
+
+    function programarBanner() {
+        clearTimeout(temporizador);
+
+        if (!pausado && !encima && !toque && !document.hidden
+            && !promociones.contains(document.activeElement) && !id('bolsa').open && !id('perfil').open) {
+            temporizador = setTimeout(() => moverBanner(1, false), 5500);
+        }
+    }
+
+    function moverBanner(paso, manual = true) {
+        const total = diapositivas.length;
+        actual = (actual + paso + total) % total;
+        id('pista').style.transform = 'translateX(-' + (actual * 100) + '%)';
+
+        diapositivas.forEach((diapositiva, indice) => {
+            diapositiva.inert = indice !== actual;
+        });
+
+        id('posicion').setAttribute('aria-live', manual ? 'polite' : 'off');
+        id('posicion').textContent = (actual + 1) + ' de ' + total;
+
+        programarBanner();
+    }
+
+    function actualizarPausa() {
+        id('pausa').textContent = pausado ? 'Reproducir banner' : 'Pausar banner';
+        programarBanner();
+    }
+
+    id('anterior').addEventListener('click', () => moverBanner(-1));
+    id('siguiente').addEventListener('click', () => moverBanner(1));
+
+    id('pausa').addEventListener('click', () => {
+        pausado = !pausado;
+        actualizarPausa();
+    });
+
+    promociones.addEventListener('mouseenter', () => {
+        encima = true;
+        programarBanner();
+    });
+
+    promociones.addEventListener('mouseleave', () => {
+        encima = false;
+        programarBanner();
+    });
+
+    promociones.addEventListener('focusin', programarBanner);
+    promociones.addEventListener('focusout', () => setTimeout(programarBanner, 0));
+    document.addEventListener('visibilitychange', programarBanner);
+    id('bolsa').addEventListener('close', programarBanner);
+
+    movimiento.addEventListener('change', evento => {
+        if (evento.matches) {
+            pausado = true;
+            actualizarPausa();
+        }
+    });
+
+    id('visor').addEventListener('touchstart', evento => {
+        toque = evento.touches.length === 1 ? evento.touches[0] : null;
+        programarBanner();
+    }, { passive: true });
+
+    id('visor').addEventListener('touchend', evento => {
+        const inicio = toque;
+        toque = null;
+
+        if (inicio && evento.changedTouches.length) {
+            const dedo = evento.changedTouches[0];
+            const x = dedo.clientX - inicio.clientX;
+            const y = dedo.clientY - inicio.clientY;
+
+            if (Math.abs(x) >= 45 && Math.abs(x) > Math.abs(y)) {
+                moverBanner(x < 0 ? 1 : -1);
+                return;
+            }
+        }
+
+        programarBanner();
+    }, { passive: true });
+
+    id('visor').addEventListener('touchcancel', () => {
+        toque = null;
+        programarBanner();
+    });
+
+    // La sesion de muestra se comparte con principal.html en la misma pestana.
+    const claveDatosPerfil = 'musePerfilDemo';
+    const ejemploPerfil = {
+        nombre: 'Cliente de muestra',
+        telefono: '55 0000 0000',
+        direccion: 'Calle de Ejemplo 24',
+        ciudad: 'Ciudad de M\u00e9xico',
+        region: 'CDMX',
+        cp: '00000',
+        pais: 'M\u00e9xico'
+    };
+    const camposPerfil = Object.keys(ejemploPerfil);
+    let datosPerfil = { correo: '' };
+    let correoPerfilActivo = '';
+
+    try {
+        const datos = JSON.parse(sessionStorage.getItem(claveDatosPerfil) || 'null');
+        if (datos && typeof datos.correo === 'string') datosPerfil = datos;
+    } catch {}
+
+    function guardarDatosPerfil(correo, nombre, telefono, entrega = {}) {
+        datosPerfil = { ...entrega, correo, nombre, telefono };
+        try { sessionStorage.setItem(claveDatosPerfil, JSON.stringify(datosPerfil)); } catch {}
+    }
+
+    function borrarDatosPerfil() {
+        datosPerfil = { correo: '' };
+        try { sessionStorage.removeItem(claveDatosPerfil); } catch {}
+    }
+
+    function mostrarDatosPerfil(correo) {
+        correoPerfilActivo = correo;
+        const coincide = correo && datosPerfil.correo.toLowerCase() === correo.toLowerCase();
+        const valores = { ...ejemploPerfil };
+        let usaEjemplos = !correo;
+
+        for (const campo of camposPerfil) {
+            const guardado = coincide ? datosPerfil[campo] : '';
+            if (typeof guardado === 'string' && guardado.trim()) {
+                valores[campo] = guardado;
+            } else {
+                usaEjemplos = true;
+            }
+
+            const idCampo = campo === 'nombre' ? 'perfil-nombre-dato' : 'perfil-' + campo;
+            id(idCampo).textContent = valores[campo];
+            id('editar-' + campo).value = valores[campo];
+        }
+
+        const iniciales = valores.nombre.split(/\s+/).filter(Boolean).slice(0, 2)
+            .map(parte => Array.from(parte)[0].toUpperCase()).join('');
+        id('perfil-nombre').textContent = valores.nombre;
+        const contacto = coincide && typeof datosPerfil.contacto === 'string' ? datosPerfil.contacto : '';
+        id('perfil-correo').textContent = contacto || correo || 'demo@example.com';
+        id('editar-correo').value = contacto || correo;
+        id('acciones-foto').hidden = !correo;
+        id('rastreo-perfil').open = false;
+        id('rastreo-correo').value = correo;
+        id('rastreo-numero').value = '';
+        id('resultado-rastreo').textContent = '';
+        id('perfil-avatar').textContent = iniciales || 'MB';
+        id('editar-perfil').open = false;
+        id('editar-perfil').hidden = !correo;
+        id('perfil-estado').textContent = '';
+        id('perfil-ejemplo').hidden = !usaEjemplos;
+        dibujarFotoPerfil();
+    }
+
+    id('form-perfil').addEventListener('submit', evento => {
+        evento.preventDefault();
+        if (!correoPerfilActivo) return;
+
+        const form = new FormData(evento.currentTarget);
+        const valores = Object.fromEntries(camposPerfil.map(campo => [campo, form.get(campo).trim()]));
+        const { nombre, telefono, ...entrega } = valores;
+        const valido = /^\+?[\d ().-]+$/.test(telefono) && /^\d{7,15}$/.test(telefono.replace(/\D/g, ''));
+
+        if (!nombre || (telefono && !valido)) {
+            id('perfil-estado').textContent = 'Escribe un nombre y, si agregas tel\u00e9fono, usa de 7 a 15 d\u00edgitos.';
+            return;
+        }
+
+        const foto = datosPerfil.correo.toLowerCase() === correoPerfilActivo.toLowerCase() ? datosPerfil.foto : '';
+        guardarDatosPerfil(correoPerfilActivo, nombre, telefono, {
+            ...entrega, foto, contacto: form.get('contacto').trim()
+        });
+        mostrarDatosPerfil(correoPerfilActivo);
+        id('editar-perfil').querySelector('summary').focus();
+        id('perfil-estado').textContent = 'Perfil actualizado.';
+    });
+
+    id('foto-perfil').addEventListener('change', async evento => {
+        const entrada = evento.currentTarget;
+        const archivo = entrada.files[0];
+        const correo = correoPerfilActivo;
+        if (!archivo || !correo) return;
+
+        entrada.disabled = true;
+        let original;
+        try {
+            if (!['image/jpeg','image/png','image/webp'].includes(archivo.type) || archivo.size > 8 * 1024 * 1024) {
+                throw new Error('Archivo no valido');
+            }
+
+            original = await createImageBitmap(archivo);
+            const lado = Math.min(original.width, original.height);
+            const imagen = document.createElement('canvas');
+            imagen.width = imagen.height = 224;
+            imagen.getContext('2d').drawImage(original,
+                (original.width - lado) / 2, (original.height - lado) / 2, lado, lado,
+                0, 0, 224, 224
+            );
+
+            if (correo !== correoPerfilActivo) return;
+
+            const coincide = datosPerfil.correo.toLowerCase() === correo.toLowerCase();
+            const datos = coincide ? datosPerfil : ejemploPerfil;
+            guardarDatosPerfil(correo, datos.nombre, datos.telefono, {
+                ...datos,
+                foto: imagen.toDataURL('image/jpeg', 0.86)
+            });
+            dibujarFotoPerfil();
+            id('perfil-estado').textContent = 'Foto actualizada.';
+        } catch {
+            id('perfil-estado').textContent = 'Elige una foto JPG, PNG o WebP de hasta 8 MB.';
+        } finally {
+            if (original) original.close();
+            entrada.value = '';
+            entrada.disabled = false;
+        }
+    });
+
+    id('quitar-foto').addEventListener('click', () => {
+        const { foto, ...datos } = datosPerfil;
+        guardarDatosPerfil(correoPerfilActivo, datos.nombre, datos.telefono, { ...datos, foto: '' });
+        dibujarFotoPerfil();
+        id('foto-perfil').focus();
+        id('perfil-estado').textContent = 'Foto eliminada.';
+    });
+
+    function dibujarFotoPerfil() {
+        const avatar = id('perfil-avatar');
+        const nombre = id('perfil-nombre').textContent;
+        const iniciales = nombre.split(/\s+/).slice(0, 2).map(parte => parte.charAt(0).toUpperCase()).join('');
+        const foto = correoPerfilActivo && datosPerfil.correo.toLowerCase() === correoPerfilActivo.toLowerCase()
+            && typeof datosPerfil.foto === 'string' && /^data:image\/jpeg;base64,[a-z0-9+/=]+$/i.test(datosPerfil.foto)
+            ? datosPerfil.foto : '';
+
+        avatar.textContent = iniciales || 'MB';
+        if (foto) {
+            const imagen = document.createElement('img');
+            imagen.alt = '';
+            imagen.src = foto;
+            avatar.replaceChildren(imagen);
+        }
+
+        id('quitar-foto').hidden = !foto;
+    }
+
+    id('form-rastreo').addEventListener('submit', evento => {
+        evento.preventDefault();
+        const datos = new FormData(evento.currentTarget);
+        const correo = datos.get('correo').trim().toLowerCase();
+        const numero = datos.get('numero').trim().toUpperCase();
+        let pedido = null;
+
+        try { pedido = JSON.parse(sessionStorage.getItem('museRastreoDemo') || 'null'); } catch {}
+
+        let resultado = 'No se encontr\u00f3 un pedido con esos datos en esta pesta\u00f1a.';
+        if (correo === 'demo@example.com' && numero === 'MUSE-DEMO') {
+            resultado = 'MUSE-DEMO: en preparaci\u00f3n (ejemplo).';
+        } else if (pedido && pedido.correo === correo && pedido.numero === numero) {
+            resultado = numero + ': pedido de muestra confirmado.';
+        }
+
+        id('resultado-rastreo').textContent = resultado;
+    });
+
+    const claveSesion = 'museInicioDemo';
+    const ventanaPerfil = id('perfil');
+
+    function mostrarPerfil() {
+        let correo = '';
+        try { correo = sessionStorage.getItem(claveSesion) || ''; } catch {}
+        mostrarDatosPerfil(correo);
+        id('perfil-con-sesion').hidden = !correo;
+        id('perfil-sin-sesion').hidden = Boolean(correo);
+        if (!ventanaPerfil.open) ventanaPerfil.showModal();
+        programarBanner();
+    }
+
+    id('abrir-perfil').addEventListener('click', mostrarPerfil);
+    id('perfil-salir').addEventListener('click', () => {
+        borrarDatosPerfil();
+        try { sessionStorage.removeItem(claveSesion); } catch {}
+        location.assign('principal.html');
+    });
+    ventanaPerfil.addEventListener('close', programarBanner);
+
+    leerBolsa();
+    mostrarProductos();
+    mostrarBolsa();
+    actualizarPausa();
+    if (parametros.get('perfil') === '1') {
+        const url = new URL(location.href);
+        url.searchParams.delete('perfil');
+        try { history.replaceState(null, '', url); } catch {}
+        mostrarPerfil();
+    }
+</script>
+</body>
+</html>

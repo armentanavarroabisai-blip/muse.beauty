@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Muse Beauty, maquillaje, ofertas y looks de inspiracion.">
+<title>Muse Beauty | Inicio</title>
+<link rel="icon" href="mbbeauty.jpg" type="image/jpeg">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+<style>
+    :root {
+        color-scheme: light;
+        --tinta: #462431;
+        --vino: #8c2b55;
+        --cereza: #b73067;
+        --rosa: #fbc9df;
+        --rubor: #fff0f7;
+        --crema: #fff9f4;
+        --vainilla: #f9ebd7;
+        --cacao: #5c3945;
+        --borde: #edbfd4;
+        --titulo: "Playfair Display", Georgia, serif;
+        --cuerpo: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--crema); color: var(--tinta); font: 16px/1.55 var(--cuerpo); }
+    h1, h2, h3, p { margin: 0 0 .6em; }
+    h1, h2 { font-family: var(--titulo); font-weight: 700; line-height: 1.04; }
+    h2 { font-size: clamp(31px, 5vw, 58px); letter-spacing: -.035em; }
+    a { color: inherit; }
+    img, video { display: block; max-width: 100%; }
+    button, input { color: inherit; font: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--vino); outline-offset: 4px; }
+
+    .contenedor { width: min(1190px, calc(100% - 44px)); margin-inline: auto; }
+    .fila { display: flex; align-items: center; flex-wrap: wrap; gap: 9px 14px; }
+    .separada { justify-content: space-between; }
+    .boton, .borde {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 44px; padding: 8px 17px; border: 1px solid var(--vino); border-radius: 999px;
+        font-weight: 700; text-decoration: none;
+    }
+    .boton { background: var(--vino); color: #fff; }
+    .boton:hover { background: #6a2041; }
+    .borde { background: #fff; color: var(--vino); }
+    .borde:hover { background: var(--rubor); }
+    .enlace { border: 0; padding: 4px 0; background: none; color: var(--vino); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+    .franja {
+        padding: 7px 12px; background: #8c2b55; text-align: center;
+        color: #fff6fa; font-size: 13px; font-weight: 700;
+    }
+    header { background: #fff8fb; border-bottom: 1px solid var(--borde); }
+    .encabezado { min-height: 78px; padding-block: 9px; }
+    .marca { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font: 700 24px var(--titulo); }
+    .marca img { width: 49px; height: 49px; object-fit: contain; border-radius: 11px; }
+    nav a { font-weight: 700; font-size: 14px; text-decoration: none; }
+    nav a:hover, nav [aria-current] { color: var(--vino); text-decoration: underline; text-underline-offset: 5px; }
+    #contador { min-width: 22px; padding: 1px 5px; background: #fee3ef; border-radius: 999px; color: var(--vino); font-size: 13px; }
+
+    .portada { padding-top: 23px; }
+    .visor { overflow: hidden; border: 1px solid var(--borde); border-radius: 32px; box-shadow: 0 15px 34px #99365f1a; touch-action: pan-y pinch-zoom; }
+    .pista { display: flex; transition: transform .48s ease; }
+    .slide {
+        display: grid; flex: 0 0 100%; grid-template-columns: 44% 56%; min-width: 0;
+        background: #fbd6e7;
+    }
+    .slide:nth-child(2) { background: #fae7d8; }
+    .slide:nth-child(3) { background: #f7bedb; }
+    .slide:nth-child(4) { background: #f0d9eb; }
+    .slide:nth-child(5) { background: #ffe8f0; }
+    .texto-slide {
+        position: relative; display: grid; align-content: center; justify-items: start;
+        gap: 14px; padding: clamp(26px, 5vw, 67px);
+        background-image: radial-gradient(#ba54852b 1px, transparent 1px);
+        background-size: 15px 15px;
+    }
+    .texto-slide h1, .texto-slide h2 { margin: 0; font-size: clamp(38px, 6vw, 76px); letter-spacing: -.065em; }
+    .texto-slide p { max-width: 31ch; margin: 0; }
+    .logo-rosa { width: min(220px, 100%); max-height: 95px; object-fit: contain; }
+    .medio { position: relative; min-height: clamp(390px, 44vw, 520px); overflow: hidden; min-width: 0; background: #f5cddd; }
+    .medio img, .medio video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .medio .imagen-aqua { object-position: center 34%; }
+    .medio .imagen-gloss { object-position: center 47%; }
+    .controles { justify-content: center; margin: 12px 0 5px; gap: 8px; }
+    .flecha { min-width: 44px; padding-inline: 9px; }
+    .punto { width: 26px; height: 38px; padding: 0; border: 0; background: transparent; }
+    .punto::after { display: block; content: ""; width: 9px; height: 9px; margin: auto; border: 1px solid #ba6c93; border-radius: 50%; background: #fce4f0; }
+    .punto[aria-current="true"]::after { width: 21px; border-radius: 12px; background: var(--vino); }
+
+    .seccion { padding-block: clamp(38px, 6vw, 68px); }
+    .titulo-seccion { align-items: end; margin-bottom: 19px; }
+    .titulo-seccion h2 { margin: 0; }
+    .fondo-ofertas { margin-top: 23px; background: #ffe6f0; }
+    .fondo-favoritos { background: var(--vainilla); }
+    .fondo-inspo { background: #f8c9e1; }
+    .tarjetas { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+
+    .tarjeta, .look { overflow: hidden; border: 1px solid var(--borde); border-radius: 19px; background: #fffdfc; box-shadow: 0 5px 15px #78345610; }
+    .tarjeta { display: flex; flex-direction: column; }
+    .foto-producto { position: relative; background: var(--rubor); }
+    .tarjeta img { width: 100%; height: clamp(158px, 22vw, 240px); padding: 14px; object-fit: contain; }
+    .producto-info { display: flex; flex: 1; flex-direction: column; align-items: start; padding: 14px; }
+    .producto-info h3 { font-size: 16px; }
+    .precios { margin-top: auto; color: var(--vino); font-weight: 700; }
+    .precios del { margin-right: 6px; color: #77515f; font-size: 14px; }
+    .etiqueta { position: absolute; top: 9px; left: 9px; padding: 3px 8px; border-radius: 999px; background: var(--vino); color: white; font-size: 12px; font-weight: 700; }
+    .look { display: block; text-decoration: none; }
+    .look img { width: 100%; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: 50% 38%; transition: transform .25s ease; }
+    .look:hover img { transform: scale(1.035); }
+    .look div { position: relative; padding: 15px; background: #fff9fd; }
+    .look h3 { font: 700 27px var(--titulo); }
+    .look span { color: var(--vino); font-weight: 700; text-decoration: underline; }
+
+    footer { padding: 40px 0 20px; background: var(--cacao); color: #fff1f6; }
+    .pie { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 22px; }
+    footer h2 { font-size: 24px; }
+    footer details { margin-bottom: 8px; }
+    footer summary { cursor: pointer; text-decoration: underline; }
+    footer ul { padding: 0; list-style: none; }
+    footer a { overflow-wrap: anywhere; }
+    footer :focus-visible { outline-color: #fff0f7; }
+    .derechos { padding-top: 14px; border-top: 1px solid #ffffff59; font-size: 14px; }
+
+    dialog { width: min(730px,calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--borde); border-radius: 22px; background: #fff8fc; color: var(--tinta); }
+    dialog::backdrop { background: #4e1b378e; backdrop-filter: blur(4px); }
+    .acceso { display: grid; grid-template-columns: .85fr 1fr; }
+    .acceso-logo { display: grid; place-content: center; justify-items: center; padding: 19px; background: radial-gradient(#ba54852b 1px,transparent 1px),linear-gradient(145deg,#ffe5f2,#f5b9d8); background-size: 14px 14px,auto; }
+    .acceso-logo img { width: min(250px,100%); max-height: 128px; object-fit: contain; }
+    .cuenta { padding: 23px; }
+    .cuenta h2 { font-size: 30px; margin-top: 12px; }
+    .cuenta label { display: block; margin: 7px 0 3px; font-size: 14px; font-weight: 700; }
+    .cuenta input { width: 100%; padding: 8px 10px; border: 1px solid #be89a3; border-radius: 9px; background: white; }
+    .cuenta form > .boton { width: 100%; margin-top: 12px; }
+    .cuenta p, #aviso-cuenta { font-size: 14px; }
+    .cuenta form > .enlace { margin-top: 9px; }
+    #aviso-cuenta { margin: 10px 0 0; color: var(--vino); }
+    #carrito { width: min(510px, calc(100% - 24px)); }
+    .carrito-cabecera { padding: 15px; background: #f8c9e1; }
+    .carrito-cabecera h2 { font-size: 31px; margin: 0; }
+    #lista-carrito { display: grid; gap: 8px; padding: 12px; }
+    #lista-carrito:empty { display: none; }
+    .item { display: grid; grid-template-columns: 54px minmax(0,1fr) auto; align-items: center; gap: 9px; padding: 7px; border: 1px solid var(--borde); border-radius: 12px; background: white; }
+    .item img { width: 54px; height: 54px; object-fit: contain; background: var(--rubor); border-radius: 8px; }
+    .item strong { display: block; font-size: 14px; overflow-wrap: anywhere; }
+    .item small { color: var(--vino); font-weight: 700; }
+    .item .fila { gap: 5px; flex-wrap: nowrap; }
+    .item .borde { min-height: 36px; min-width: 34px; padding: 3px; }
+    .carrito-total { padding: 12px; background: #fce2ef; }
+    .sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    @media(max-width:760px) {
+        .encabezado nav { order: 3; width: 100%; }
+        .slide { grid-template-columns: 1fr 1fr; }
+        .texto-slide { padding: 24px; }
+        .medio { min-height: 400px; }
+        .tarjetas { gap: 10px; }
+    }
+    @media(max-width:560px) {
+        .contenedor { width: calc(100% - 26px); }
+        .marca { font-size: 21px; }
+        .marca img { width: 39px; height: 39px; }
+        .encabezado .boton,.encabezado .borde { min-height: 38px; padding-inline: 9px; font-size: 14px; }
+        .slide,.acceso,.pie { grid-template-columns: 1fr; }
+        .texto-slide { padding: 22px; min-height: 235px; }
+        .medio { min-height: 225px; }
+        .logo-rosa { max-height: 60px; }
+        .tarjetas { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        .looks { grid-template-columns: 1fr; }
+        .look img { aspect-ratio: 5/4; }
+        .acceso-logo img { max-height: 66px; }
+        .acceso-logo { padding: 10px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .pista,.look img { transition: none; } }
+    .icono-perfil {
+        display: inline-grid;
+        width: 42px;
+        min-height: 42px;
+        place-items: center;
+        padding: 0;
+        background: #fce4ef;
+    }
+    .icono-perfil:hover { background: #f8c9de; }
+    .perfil-tarjeta { margin: 0 0 12px; padding: 13px; border: 1px solid var(--borde); border-radius: 15px; background: #fff1f7; }
+    .perfil-identidad { gap: 10px; }
+    .perfil-identidad p { margin: 0; font-size: 13px; }
+    .perfil-avatar { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 50%; background: #993e61; color: white; font-weight: 700; }
+    .perfil-campos { margin: 11px 0; }
+    .perfil-campos div { padding: 7px 0; border-top: 1px solid #edc7d8; }
+    .perfil-campos dt { font-size: 13px; font-weight: 700; }
+    .perfil-campos dd { margin: 1px 0 0; overflow-wrap: anywhere; }
+    #editar-perfil summary { cursor: pointer; color: #852c55; font-weight: 700; text-decoration: underline; }
+    #form-perfil label { display: block; margin: 8px 0 3px; font-size: 14px; font-weight: 700; }
+    #form-perfil input { width: 100%; padding: 8px 10px; border: 1px solid #be89a3; border-radius: 9px; background: white; }
+    #form-perfil button { margin-top: 10px; }
+    #perfil-estado { margin: 0; color: #852c55; font-size: 14px; }
+    #perfil-estado:not(:empty) { margin-top: 8px; }
+    .perfil-campos {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 12px;
+    }
+
+    .perfil-campos div:nth-child(2), .perfil-campos div:nth-child(4) {
+        grid-column: 1 / -1;
+    }
+    header .boton-icono {
+        display: inline-grid;
+        justify-items: center;
+        align-content: center;
+        gap: 2px;
+        width: auto;
+        min-height: 52px;
+        padding: 4px 9px;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--vino);
+        font-size: 13px;
+        line-height: 1.15;
+    }
+    header .boton-icono:hover { background: #fce4ef; }
+    .icono-con-conteo { position: relative; display: inline-flex; }
+    header .icono-con-conteo #contador { position: absolute; left: calc(100% - 4px); top: -5px; min-width: 17px; height: 17px; padding: 1px 4px; }
+    .perfil-avatar { overflow: hidden; }
+    .perfil-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    #acciones-foto { gap: 6px 10px; margin: 8px 0; }
+    #acciones-foto label { display: inline-block; margin: 0; cursor: pointer; }
+    #foto-perfil { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #foto-perfil:focus-visible + label { outline: 3px solid var(--vino); outline-offset: 3px; }
+    #rastreo-perfil { margin-top: 14px; padding-top: 10px; border-top: 1px solid #edc7d8; }
+    #rastreo-perfil summary { cursor: pointer; font-weight: 700; color: var(--vino); text-decoration: underline; }
+    #form-rastreo label { display: block; margin: 8px 0 3px; font-size: 14px; font-weight: 700; }
+    #form-rastreo input { width: 100%; padding: 8px 10px; border: 1px solid #be89a3; border-radius: 9px; background: white; }
+    #form-rastreo button { margin-top: 9px; }
+    #resultado-rastreo:not(:empty) { margin-top: 9px; padding: 8px; border-radius: 8px; background: #fff; }
+</style>
+</head>
+<body id="inicio">
+<div id="sitio" inert>
+    <div class="franja"><a href="#ofertas">Ofertas de muestra en maquillaje seleccionado</a></div>
+    <header>
+        <div class="contenedor fila separada encabezado">
+            <a href="#inicio" class="marca"><img src="mbbeauty.jpg" alt="">Muse Beauty</a>
+            <nav class="fila" aria-label="Men&uacute; principal">
+                <a href="#inicio" aria-current="page">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="inspo.html">Inspo</a>
+                <a href="nosotros.html">Sobre nosotros</a>
+            </nav>
+            <div class="fila">
+                <button class="boton-icono" id="mi-cuenta" type="button" aria-label="Mi cuenta" title="Mi cuenta" aria-haspopup="dialog">
+                    <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                        <circle cx="12" cy="8" r="3.25"/>
+                        <path d="M5 20v-1a7 5 0 0 1 14 0v1"/>
+                    </svg>
+                    <span>Mi cuenta</span>
+                </button>
+                <button class="boton-icono" id="abrir-carrito" type="button">
+                    <span class="icono-con-conteo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 3h3l2.4 11h11.4l2.2-8H6"/><circle cx="9" cy="19" r="1.4"/><circle cx="18" cy="19" r="1.4"/></svg><span id="contador">0</span></span>
+                    <span>Carrito</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="banner" class="contenedor portada" aria-label="Colecciones de Muse Beauty">
+            <div id="visor" class="visor">
+                <div id="pista" class="pista">
+                    <article class="slide">
+                        <div class="texto-slide">
+                            <img class="logo-rosa" src="muselogo-rosa.png" alt="Muse Beauty">
+                            <h1>Hoy se antoja rosa.</h1>
+                            <p>Descubre colores y acabados para jugar con tu maquillaje.</p>
+                            <a class="boton" href="productos.html">Explorar productos</a>
+                        </div>
+                        <div class="medio"><img src="portada-rosa/helado-modelos.webp" alt="Dos modelos con helados y maquillaje pastel" fetchpriority="high"></div>
+                    </article>
+                    <article class="slide" inert>
+                        <div class="texto-slide">
+                            <h2>Brillo de postre.</h2>
+                            <p>Encuentra las ofertas en gloss, rubor y m&aacute;scara.</p>
+                            <a class="boton" href="#ofertas">Ver ofertas</a>
+                        </div>
+                        <div class="medio"><img class="imagen-gloss" src="portada-rosa/gloss-helado.webp" alt="Brillo labial junto a un cono de helado"></div>
+                    </article>
+                    <article class="slide" inert>
+                        <div class="texto-slide">
+                            <h2>Un toque de rubor.</h2>
+                            <p>Prueba un tono rosa suave en las mejillas para tu look diario.</p>
+                            <a class="boton" href="#favoritos">Ver favoritos</a>
+                        </div>
+                        <div class="medio"><img src="portada-rosa/rubor-rosa.webp" alt="Modelo con rubor rosa y un compacto en la mano"></div>
+                    </article>
+                    <article class="slide" inert>
+                        <div class="texto-slide">
+                            <h2>Ojos pastel.</h2>
+                            <p>Combina sombra aqua con labios suaves para dejar que el color destaque.</p>
+                            <a class="boton" href="inspo.html#pastel-aqua">Ver c&oacute;mo recrearlo</a>
+                        </div>
+                        <div class="medio"><img class="imagen-aqua" src="portada-rosa/look-aqua.webp" alt="Maquillaje de ojos en tono aqua"></div>
+                    </article>
+                    <article class="slide" inert>
+                        <div class="texto-slide">
+                            <h2>Tres looks en cuatro segundos.</h2>
+                            <p>Mira el clip de maquillaje y elige el que quieras probar.</p>
+                            <a class="boton" href="#inspiracion">Explorar Inspo</a>
+                            <button id="control-video" class="borde" type="button">Pausar video</button>
+                        </div>
+                        <div class="medio">
+                            <video id="clip" muted playsinline loop preload="none" poster="portada-rosa/look-color.webp" aria-label="Montaje sin sonido de tres estilos de maquillaje">
+                                <source src="portada-rosa/muse-looks.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <div class="fila controles" role="group" aria-label="Controles del banner">
+                <button class="borde flecha" id="anterior" type="button" aria-label="Diapositiva anterior">&lt;</button>
+                <div class="fila" id="puntos" aria-label="Elegir diapositiva"></div>
+                <button class="borde flecha" id="siguiente" type="button" aria-label="Diapositiva siguiente">&gt;</button>
+                <button class="enlace" id="pausa" type="button">Pausar banner</button>
+                <span class="sr" id="posicion" aria-live="off">1 de 5</span>
+            </div>
+        </section>
+
+        <section id="ofertas" class="seccion fondo-ofertas">
+            <div class="contenedor">
+                <div class="fila separada titulo-seccion"><h2>Ofertas</h2><a class="boton" href="productos.html#catalogo">Explorar cat&aacute;logo</a></div>
+                <div class="tarjetas" id="tarjetas-ofertas"></div>
+            </div>
+        </section>
+
+        <section id="favoritos" class="seccion fondo-favoritos">
+            <div class="contenedor">
+                <div class="fila separada titulo-seccion"><h2>Best sellers</h2><a class="boton" href="productos.html">Ver todos los productos</a></div>
+                <div class="tarjetas" id="tarjetas-favoritos"></div>
+            </div>
+        </section>
+
+        <section id="inspiracion" class="seccion fondo-inspo">
+            <div class="contenedor">
+                <div class="fila separada titulo-seccion"><h2>Inspo</h2><a class="borde" href="inspo.html">Ver todos los looks</a></div>
+                <div class="tarjetas looks">
+                    <a class="look" href="inspo.html#pastel-aqua">
+                        <img src="portada-rosa/look-aqua.webp" alt="Look con sombra color aqua" loading="lazy">
+                        <div><h3>Pastel aqua</h3><span>Ver el look</span></div>
+                    </a>
+                    <a class="look" href="inspo.html#gloss-rosa">
+                        <img src="portada-rosa/gloss-rosa.webp" alt="Labios con gloss rosa brillante" loading="lazy">
+                        <div><h3>Gloss rosa</h3><span>Ver el look</span></div>
+                    </a>
+                    <a class="look" href="inspo.html#ojos-de-color">
+                        <img src="portada-rosa/look-pastel.webp" alt="Maquillaje creativo de ojos en tonos pastel" loading="lazy">
+                        <div><h3>Ojos de color</h3><span>Ver el look</span></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <p id="estado-carrito" class="sr" role="status"></p>
+    </main>
+
+    <footer>
+        <div class="contenedor">
+            <div class="pie">
+                <section id="nosotros"><h2>Sobre Muse Beauty</h2><p>Un proyecto escolar de belleza para explorar productos, colores y nuevas ideas de maquillaje.</p></section>
+                <section id="contacto">
+                    <h2>Contacto</h2>
+                    <ul>
+                        <li>Correo: <a href="mailto:hola@musebeauty.example">hola@musebeauty.example</a></li>
+                        <li>Instagram: @musebeauty.proyecto</li>
+                        <li>Facebook: Muse Beauty Proyecto</li>
+                        <li>TikTok: @musebeauty.looks</li>
+                    </ul>
+                    <p>Datos ficticios de demostraci&oacute;n.</p>
+                </section>
+                <section><h2>Informaci&oacute;n legal</h2>
+                    <details><summary>T&eacute;rminos de uso</summary><p>Los precios, ofertas y pedidos son de demostraci&oacute;n escolar.</p></details>
+                    <details><summary>Aviso de privacidad</summary><p>Usa datos ficticios. No enviamos correos ni guardamos contrase&ntilde;as. El carrito se guarda en el navegador.</p></details>
+                    <p><a href="fuentes-portada.csv" download>Fuentes de las im&aacute;genes</a></p>
+                </section>
+            </div>
+            <p class="derechos">&copy; 2026 Muse Beauty</p>
+        </div>
+    </footer>
+</div>
+
+<dialog id="cuenta" aria-labelledby="titulo-cuenta">
+    <div class="acceso">
+        <div class="acceso-logo"><img src="muselogo-rosa.png" alt="Muse Beauty"></div>
+        <div class="cuenta">
+            <p><strong>Modo demostraci&oacute;n.</strong> Usa datos ficticios.</p>
+            <div class="fila" id="opciones">
+                <button class="borde" type="button" data-panel="login">Iniciar sesi&oacute;n</button>
+                <button class="borde" type="button" data-panel="registro">Crear cuenta</button>
+            </div>
+            <h2 id="titulo-cuenta" tabindex="-1">Inicia sesi&oacute;n</h2>
+            <form id="panel-login">
+                <p>Usa, por ejemplo, <strong>demo@example.com</strong> y <strong>MuseDemo2026</strong>.</p>
+                <label for="login-correo">Correo electr&oacute;nico</label>
+                <input id="login-correo" type="email" name="correo" autocomplete="off" required>
+                <label for="login-clave">Contrase&ntilde;a</label>
+                <input id="login-clave" type="password" name="clave" autocomplete="new-password" required>
+                <button class="boton" type="submit">Entrar a Muse Beauty</button>
+                <button class="enlace" type="button" data-panel="recuperar">&iquest;Olvidaste tu contrase&ntilde;a?</button>
+            </form>
+            <form id="panel-registro" hidden>
+                <label for="registro-nombre">Nombre completo</label>
+                <input id="registro-nombre" name="nombre" maxlength="100" required>
+                <label for="registro-correo">Correo electr&oacute;nico</label>
+                <input id="registro-correo" name="correo" type="email" required>
+                <label for="registro-telefono">Tel&eacute;fono</label>
+                <input id="registro-telefono" name="telefono" type="tel" maxlength="30" placeholder="55 0000 0000" required>
+                <label for="registro-clave">Contrase&ntilde;a de al menos 8 caracteres</label>
+                <input id="registro-clave" name="clave" type="password" minlength="8" autocomplete="new-password" required>
+                <label for="registro-confirmar">Confirmar contrase&ntilde;a</label>
+                <input id="registro-confirmar" name="confirmar" type="password" minlength="8" autocomplete="new-password" required>
+                <button class="boton" type="submit">Crear cuenta de muestra</button>
+            </form>
+            <div id="panel-confirmar" hidden>
+                <p>En un registro real recibir&iacute;as un enlace por correo.</p>
+                <button class="boton" id="confirmar-cuenta" type="button">Simular confirmaci&oacute;n</button>
+            </div>
+            <form id="panel-recuperar" hidden>
+                <label for="recuperar-correo">Correo electr&oacute;nico</label>
+                <input id="recuperar-correo" name="correo" type="email" required>
+                <button class="boton" type="submit">Simular env&iacute;o del enlace</button>
+            </form>
+            <div id="panel-enlace" hidden>
+                <p>Abre el enlace de prueba para simular la recuperaci&oacute;n.</p>
+                <button class="boton" type="button" data-panel="nueva">Abrir enlace de prueba</button>
+            </div>
+            <form id="panel-nueva" hidden>
+                <label for="nueva-clave">Nueva contrase&ntilde;a de al menos 8 caracteres</label>
+                <input id="nueva-clave" name="clave" type="password" minlength="8" autocomplete="new-password" required>
+                <label for="nueva-confirmar">Repite la contrase&ntilde;a</label>
+                <input id="nueva-confirmar" name="confirmar" type="password" minlength="8" autocomplete="new-password" required>
+                <button class="boton" type="submit">Simular cambio</button>
+            </form>
+            <div id="panel-perfil" hidden>
+                <div class="perfil-tarjeta">
+                    <div class="fila perfil-identidad">
+                        <span class="perfil-avatar" id="perfil-avatar" aria-hidden="true">MB</span>
+                        <div>
+                            <strong id="perfil-nombre"></strong>
+                            <p>Cuenta de muestra</p>
+                        </div>
+                    </div>
+                            <div id="acciones-foto" class="fila" hidden>
+            <input id="foto-perfil" type="file" accept="image/jpeg,image/png,image/webp">
+            <label for="foto-perfil" class="enlace">Cambiar foto</label>
+            <button id="quitar-foto" class="enlace" type="button" hidden>Quitar foto</button>
+        </div>
+<dl class="perfil-campos">
+                        <div><dt>Nombre</dt><dd id="perfil-nombre-dato"></dd></div>
+                        <div><dt>Correo electr&oacute;nico</dt><dd id="perfil-correo"></dd></div>
+                        <div><dt>Tel&eacute;fono</dt><dd id="perfil-telefono"></dd></div>
+        <div><dt>Direcci&oacute;n de entrega</dt><dd id="perfil-direccion"></dd></div>
+        <div><dt>Ciudad</dt><dd id="perfil-ciudad"></dd></div>
+        <div><dt>Estado</dt><dd id="perfil-region"></dd></div>
+        <div><dt>C&oacute;digo postal</dt><dd id="perfil-cp"></dd></div>
+        <div><dt>Pa&iacute;s</dt><dd id="perfil-pais"></dd></div>
+                    </dl>
+                    <p id="perfil-ejemplo">Los campos sin completar muestran datos ficticios de ejemplo.</p>
+    <details id="editar-perfil">
+                        <summary>Editar perfil</summary>
+                        <form id="form-perfil">
+                            <label for="editar-nombre">Nombre ficticio</label>
+                            <input id="editar-nombre" name="nombre" maxlength="100" autocomplete="off" required>
+                            <label for="editar-correo">Correo de contacto ficticio</label>
+            <input id="editar-correo" name="contacto" type="email" autocomplete="off">
+            <label for="editar-telefono">Tel&eacute;fono ficticio</label>
+                            <input id="editar-telefono" name="telefono" type="tel" maxlength="30" autocomplete="off" placeholder="55 0000 0000">
+                                        <label for="editar-direccion">Direcci&oacute;n ficticia</label>
+            <input id="editar-direccion" name="direccion" maxlength="140" autocomplete="off">
+            <label for="editar-ciudad">Ciudad</label>
+            <input id="editar-ciudad" name="ciudad" maxlength="70" autocomplete="off">
+            <label for="editar-region">Estado</label>
+            <input id="editar-region" name="region" maxlength="70" autocomplete="off">
+            <label for="editar-cp">C&oacute;digo postal de muestra (5 d&iacute;gitos)</label>
+            <input id="editar-cp" name="cp" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" autocomplete="off">
+            <label for="editar-pais">Pa&iacute;s</label>
+            <input id="editar-pais" name="pais" maxlength="70" autocomplete="off">
+            <button type="submit" class="boton">Guardar cambios</button>
+                        </form>
+                    </details>
+                            <details id="rastreo-perfil">
+            <summary>Rastrea tu pedido</summary>
+            <form id="form-rastreo">
+                <p>Consulta el &uacute;ltimo pedido de muestra de esta pesta&ntilde;a. Para probar, usa <strong>demo@example.com</strong> y <strong>MUSE-DEMO</strong>.</p>
+                <label for="rastreo-correo">Correo del pedido</label>
+                <input id="rastreo-correo" type="email" name="correo" autocomplete="off" required>
+                <label for="rastreo-numero">N&uacute;mero de pedido</label>
+                <input id="rastreo-numero" name="numero" maxlength="32" placeholder="MUSE-DEMO" autocomplete="off" required>
+                <button class="boton" type="submit">Rastrear</button>
+                <p id="resultado-rastreo" role="status"></p>
+            </form>
+        </details>
+<p id="perfil-estado" role="status"></p>
+                </div>
+                <div class="fila">
+                    <button class="boton" id="seguir" type="button">Seguir explorando</button>
+                    <button class="borde" id="salir" type="button">Cerrar sesi&oacute;n</button>
+                </div>
+            </div>
+            <p id="aviso-cuenta" role="status"></p>
+        </div>
+    </div>
+</dialog>
+
+<dialog id="carrito" aria-labelledby="titulo-carrito">
+    <div class="fila separada carrito-cabecera">
+        <h2 id="titulo-carrito">Tu carrito</h2>
+        <form method="dialog"><button class="borde" type="submit">Cerrar</button></form>
+    </div>
+    <div id="lista-carrito"></div>
+    <div class="carrito-total">
+        <p id="subtotal" role="status"></p>
+        <a id="ir-pago" class="boton" href="pago.html" hidden>Continuar al pedido</a>
+    </div>
+</dialog>
+
+<template id="tarjeta">
+    <article class="tarjeta">
+        <div class="foto-producto"><img loading="lazy" alt=""><span class="etiqueta" hidden></span></div>
+        <div class="producto-info">
+            <h3></h3><p class="precios"><del hidden></del><span></span></p>
+            <button class="borde" type="button">Agregar al carrito</button>
+        </div>
+    </article>
+</template>
+
+<script>
+    const id = nombre => document.getElementById(nombre);
+    const moneda = new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0});
+    const dinero = valor => moneda.format(valor) + ' MXN';
+    const grupos = {
+        ofertas: [
+            {id:'rostro-02',nombre:'Biss\u00fa - Rubor compacto',precio:89,antes:109,imagen:'ruborbissu1.jpg'},
+            {id:'ojos-02',nombre:'Essence - M\u00e1scara de pesta\u00f1as',precio:129,antes:159,imagen:'mascaraessence1.jpg'},
+            {id:'labios-01',nombre:'Italia Deluxe - Gloss labial',precio:99,antes:119,imagen:'glossitalia1.jpg'}
+        ],
+        favoritos: [
+            {id:'rostro-01',nombre:'Maybelline - Fit Me Powder',precio:199,imagen:'polvo.jpg'},
+            {id:'ojos-01',nombre:'Maybelline - Sky High',precio:219,imagen:'mascarasky.jpg'},
+            {id:'rostro-03',nombre:'Milani - Make It Last',precio:299,imagen:'fijador.jpg'}
+        ]
+    };
+
+    const clave = 'museCarrito';
+    let carrito = [];
+
+    function leerCarrito() {
+        try {
+            const guardado = JSON.parse(localStorage.getItem(clave) || '[]');
+            carrito = Array.isArray(guardado) ? guardado.filter(item =>
+                item && typeof item.nombre === 'string' && Number.isInteger(item.cantidad)
+                && item.cantidad > 0 && Number.isFinite(item.precio) && item.precio >= 0
+            ) : [];
+        } catch {
+            carrito = [];
+        }
+    }
+
+    function mostrarCarrito() {
+        const unidades = carrito.reduce((total,item) => total + item.cantidad,0);
+        const subtotal = carrito.reduce((total,item) => total + item.precio * item.cantidad,0);
+        id('contador').textContent = unidades;
+        id('subtotal').textContent = unidades ? 'Subtotal: ' + dinero(subtotal) : 'Tu carrito est\u00e1 vac\u00edo.';
+        id('ir-pago').hidden = !unidades;
+
+        id('lista-carrito').replaceChildren(...carrito.map((item,indice) => {
+            const fila = document.createElement('div');
+            const foto = document.createElement('img');
+            const info = document.createElement('div');
+            const nombre = document.createElement('strong');
+            const precio = document.createElement('small');
+            const controles = document.createElement('div');
+            const numero = document.createElement('span');
+            const resta = document.createElement('button');
+            const suma = document.createElement('button');
+            fila.className = 'item';
+            controles.className = 'fila';
+            foto.alt = '';
+            if (typeof item.imagen === 'string' && /^(?:muse-productos\/)?[a-z0-9-]+\.(?:jpe?g|png|webp)$/i.test(item.imagen)) {
+                foto.addEventListener('error', () => foto.removeAttribute('src'), {once:true});
+                foto.src = item.imagen;
+            }
+            nombre.textContent = item.nombre;
+            precio.textContent = dinero(item.precio * item.cantidad);
+            numero.textContent = item.cantidad;
+            for (const [boton,paso] of [[resta,-1],[suma,1]]) {
+                boton.className = 'borde';
+                boton.type = 'button';
+                boton.textContent = paso > 0 ? '+' : '-';
+                boton.setAttribute('aria-label',(paso > 0 ? 'Agregar uno de ' : 'Quitar uno de ') + item.nombre);
+                boton.addEventListener('click', () => {
+                    item.cantidad += paso;
+                    if (!item.cantidad) carrito.splice(indice,1);
+                    guardarCarrito();
+                    const filas = id('lista-carrito').children;
+                    const destino = filas[Math.min(indice,filas.length - 1)]?.querySelector(paso > 0 ? 'button:last-child' : 'button:first-child');
+                    (destino || id('carrito').querySelector('form button')).focus();
+                });
+            }
+            info.append(nombre,precio);
+            controles.append(resta,numero,suma);
+            fila.append(foto,info,controles);
+            return fila;
+        }));
+    }
+
+    function guardarCarrito() {
+        try {
+            localStorage.setItem(clave, JSON.stringify(carrito));
+            mostrarCarrito();
+        } catch {
+            mostrarCarrito();
+            id('ir-pago').hidden = true;
+            id('subtotal').textContent = 'No se pudo guardar el carrito en este navegador.';
+        }
+    }
+
+    for (const [grupo,productos] of Object.entries(grupos)) {
+        for (const producto of productos) {
+            const tarjeta = id('tarjeta').content.cloneNode(true);
+            const foto = tarjeta.querySelector('img');
+            const boton = tarjeta.querySelector('button');
+            foto.src = producto.imagen;
+            foto.alt = producto.nombre;
+            tarjeta.querySelector('h3').textContent = producto.nombre;
+            tarjeta.querySelector('.precios span').textContent = dinero(producto.precio);
+
+            if (producto.antes) {
+                const antes = tarjeta.querySelector('del');
+                const etiqueta = tarjeta.querySelector('.etiqueta');
+                antes.hidden = etiqueta.hidden = false;
+                antes.textContent = dinero(producto.antes);
+                etiqueta.textContent = '-' + Math.round(100 * (1 - producto.precio / producto.antes)) + '%';
+            }
+
+            boton.addEventListener('click', () => {
+                leerCarrito();
+                const item = carrito.find(x => x.id === producto.id);
+                if (item) item.cantidad++;
+                else carrito.push({...producto,cantidad:1});
+                guardarCarrito();
+                boton.textContent = 'Agregado';
+                id('estado-carrito').textContent = producto.nombre + ' en el carrito.';
+                setTimeout(() => { boton.textContent = 'Agregar al carrito'; }, 1300);
+            });
+
+            id('tarjetas-' + grupo).append(tarjeta);
+        }
+    }
+
+    const modalCarrito = id('carrito');
+    id('abrir-carrito').addEventListener('click', () => {
+        leerCarrito();
+        mostrarCarrito();
+        modalCarrito.showModal();
+        programar();
+    });
+    modalCarrito.addEventListener('close', programar);
+    window.addEventListener('storage', evento => {
+        if (evento.key === clave || evento.key === null) { leerCarrito(); mostrarCarrito(); }
+    });
+    window.addEventListener('pageshow', () => { leerCarrito(); mostrarCarrito(); });
+
+    const cuenta = id('cuenta');
+    const sitio = id('sitio');
+    const claveDatosPerfil = 'musePerfilDemo';
+    const ejemploPerfil = {
+        nombre: 'Cliente de muestra',
+        telefono: '55 0000 0000',
+        direccion: 'Calle de Ejemplo 24',
+        ciudad: 'Ciudad de M\u00e9xico',
+        region: 'CDMX',
+        cp: '00000',
+        pais: 'M\u00e9xico'
+    };
+    const camposPerfil = Object.keys(ejemploPerfil);
+    let datosPerfil = { correo: '' };
+    let correoPerfilActivo = '';
+
+    try {
+        const datos = JSON.parse(sessionStorage.getItem(claveDatosPerfil) || 'null');
+        if (datos && typeof datos.correo === 'string') datosPerfil = datos;
+    } catch {}
+
+    function guardarDatosPerfil(correo, nombre, telefono, entrega = {}) {
+        datosPerfil = { ...entrega, correo, nombre, telefono };
+        try { sessionStorage.setItem(claveDatosPerfil, JSON.stringify(datosPerfil)); } catch {}
+    }
+
+    function borrarDatosPerfil() {
+        datosPerfil = { correo: '' };
+        try { sessionStorage.removeItem(claveDatosPerfil); } catch {}
+    }
+
+    function mostrarDatosPerfil(correo) {
+        correoPerfilActivo = correo;
+        const coincide = correo && datosPerfil.correo.toLowerCase() === correo.toLowerCase();
+        const valores = { ...ejemploPerfil };
+        let usaEjemplos = !correo;
+
+        for (const campo of camposPerfil) {
+            const guardado = coincide ? datosPerfil[campo] : '';
+            if (typeof guardado === 'string' && guardado.trim()) {
+                valores[campo] = guardado;
+            } else {
+                usaEjemplos = true;
+            }
+
+            const idCampo = campo === 'nombre' ? 'perfil-nombre-dato' : 'perfil-' + campo;
+            id(idCampo).textContent = valores[campo];
+            id('editar-' + campo).value = valores[campo];
+        }
+
+        const iniciales = valores.nombre.split(/\s+/).filter(Boolean).slice(0, 2)
+            .map(parte => Array.from(parte)[0].toUpperCase()).join('');
+        id('perfil-nombre').textContent = valores.nombre;
+        const contacto = coincide && typeof datosPerfil.contacto === 'string' ? datosPerfil.contacto : '';
+        id('perfil-correo').textContent = contacto || correo || 'demo@example.com';
+        id('editar-correo').value = contacto || correo;
+        id('acciones-foto').hidden = !correo;
+        id('rastreo-perfil').open = false;
+        id('rastreo-correo').value = correo;
+        id('rastreo-numero').value = '';
+        id('resultado-rastreo').textContent = '';
+        id('perfil-avatar').textContent = iniciales || 'MB';
+        id('editar-perfil').open = false;
+        id('editar-perfil').hidden = !correo;
+        id('perfil-estado').textContent = '';
+        id('perfil-ejemplo').hidden = !usaEjemplos;
+        dibujarFotoPerfil();
+    }
+
+    id('form-perfil').addEventListener('submit', evento => {
+        evento.preventDefault();
+        if (!correoPerfilActivo) return;
+
+        const form = new FormData(evento.currentTarget);
+        const valores = Object.fromEntries(camposPerfil.map(campo => [campo, form.get(campo).trim()]));
+        const { nombre, telefono, ...entrega } = valores;
+        const valido = /^\+?[\d ().-]+$/.test(telefono) && /^\d{7,15}$/.test(telefono.replace(/\D/g, ''));
+
+        if (!nombre || (telefono && !valido)) {
+            id('perfil-estado').textContent = 'Escribe un nombre y, si agregas tel\u00e9fono, usa de 7 a 15 d\u00edgitos.';
+            return;
+        }
+
+        const foto = datosPerfil.correo.toLowerCase() === correoPerfilActivo.toLowerCase() ? datosPerfil.foto : '';
+        guardarDatosPerfil(correoPerfilActivo, nombre, telefono, {
+            ...entrega, foto, contacto: form.get('contacto').trim()
+        });
+        mostrarDatosPerfil(correoPerfilActivo);
+        id('editar-perfil').querySelector('summary').focus();
+        id('perfil-estado').textContent = 'Perfil actualizado.';
+    });
+
+    id('foto-perfil').addEventListener('change', async evento => {
+        const entrada = evento.currentTarget;
+        const archivo = entrada.files[0];
+        const correo = correoPerfilActivo;
+        if (!archivo || !correo) return;
+
+        entrada.disabled = true;
+        let original;
+        try {
+            if (!['image/jpeg','image/png','image/webp'].includes(archivo.type) || archivo.size > 8 * 1024 * 1024) {
+                throw new Error('Archivo no valido');
+            }
+
+            original = await createImageBitmap(archivo);
+            const lado = Math.min(original.width, original.height);
+            const imagen = document.createElement('canvas');
+            imagen.width = imagen.height = 224;
+            imagen.getContext('2d').drawImage(original,
+                (original.width - lado) / 2, (original.height - lado) / 2, lado, lado,
+                0, 0, 224, 224
+            );
+
+            if (correo !== correoPerfilActivo) return;
+
+            const coincide = datosPerfil.correo.toLowerCase() === correo.toLowerCase();
+            const datos = coincide ? datosPerfil : ejemploPerfil;
+            guardarDatosPerfil(correo, datos.nombre, datos.telefono, {
+                ...datos,
+                foto: imagen.toDataURL('image/jpeg', 0.86)
+            });
+            dibujarFotoPerfil();
+            id('perfil-estado').textContent = 'Foto actualizada.';
+        } catch {
+            id('perfil-estado').textContent = 'Elige una foto JPG, PNG o WebP de hasta 8 MB.';
+        } finally {
+            if (original) original.close();
+            entrada.value = '';
+            entrada.disabled = false;
+        }
+    });
+
+    id('quitar-foto').addEventListener('click', () => {
+        const { foto, ...datos } = datosPerfil;
+        guardarDatosPerfil(correoPerfilActivo, datos.nombre, datos.telefono, { ...datos, foto: '' });
+        dibujarFotoPerfil();
+        id('foto-perfil').focus();
+        id('perfil-estado').textContent = 'Foto eliminada.';
+    });
+
+    function dibujarFotoPerfil() {
+        const avatar = id('perfil-avatar');
+        const nombre = id('perfil-nombre').textContent;
+        const iniciales = nombre.split(/\s+/).slice(0, 2).map(parte => parte.charAt(0).toUpperCase()).join('');
+        const foto = correoPerfilActivo && datosPerfil.correo.toLowerCase() === correoPerfilActivo.toLowerCase()
+            && typeof datosPerfil.foto === 'string' && /^data:image\/jpeg;base64,[a-z0-9+/=]+$/i.test(datosPerfil.foto)
+            ? datosPerfil.foto : '';
+
+        avatar.textContent = iniciales || 'MB';
+        if (foto) {
+            const imagen = document.createElement('img');
+            imagen.alt = '';
+            imagen.src = foto;
+            avatar.replaceChildren(imagen);
+        }
+
+        id('quitar-foto').hidden = !foto;
+    }
+
+    id('form-rastreo').addEventListener('submit', evento => {
+        evento.preventDefault();
+        const datos = new FormData(evento.currentTarget);
+        const correo = datos.get('correo').trim().toLowerCase();
+        const numero = datos.get('numero').trim().toUpperCase();
+        let pedido = null;
+
+        try { pedido = JSON.parse(sessionStorage.getItem('museRastreoDemo') || 'null'); } catch {}
+
+        let resultado = 'No se encontr\u00f3 un pedido con esos datos en esta pesta\u00f1a.';
+        if (correo === 'demo@example.com' && numero === 'MUSE-DEMO') {
+            resultado = 'MUSE-DEMO: en preparaci\u00f3n (ejemplo).';
+        } else if (pedido && pedido.correo === correo && pedido.numero === numero) {
+            resultado = numero + ': pedido de muestra confirmado.';
+        }
+
+        id('resultado-rastreo').textContent = resultado;
+    });
+
+    const claveCuenta = 'museInicioDemo';
+    const volverAProductos = new URLSearchParams(location.search).get('volver') === 'productos';
+    let correo = '';
+    let correoPendiente = '';
+    let registroPendiente = null;
+    try { correo = sessionStorage.getItem(claveCuenta) || ''; } catch {}
+
+    const titulos = {
+        login:'Inicia sesi\u00f3n para continuar', registro:'Crea tu cuenta',
+        confirmar:'Confirma tu cuenta', recuperar:'Recupera tu contrase\u00f1a',
+        enlace:'Enlace de recuperaci\u00f3n', nueva:'Nueva contrase\u00f1a', perfil:'Mi perfil'
+    };
+
+    function mostrarCuenta(modo,mensaje = '') {
+        for (const panel of Object.keys(titulos)) id('panel-' + panel).hidden = modo !== panel;
+        id('opciones').hidden = modo === 'perfil';
+        id('titulo-cuenta').textContent = titulos[modo];
+        id('aviso-cuenta').textContent = mensaje;
+        sitio.inert = true;
+        if (!cuenta.open) cuenta.showModal();
+        id('titulo-cuenta').focus();
+        programar();
+    }
+
+    function abrirSitio() {
+        sitio.inert = false;
+        if (cuenta.open) cuenta.close();
+        programar();
+    }
+
+    function formulario(modo,procesar) {
+        id('panel-' + modo).addEventListener('submit', evento => {
+            evento.preventDefault();
+            const form = evento.currentTarget;
+            procesar(Object.fromEntries(new FormData(form)),form);
+        });
+    }
+
+    function validarClaves(datos) {
+        if (datos.clave === datos.confirmar && datos.clave.trim().length >= 8) return true;
+        id('aviso-cuenta').textContent = 'Escribe dos contrase\u00f1as iguales de al menos 8 caracteres.';
+        return false;
+    }
+
+    function volverAlLogin(mensaje) {
+        id('login-correo').value = correoPendiente;
+        correoPendiente = '';
+        mostrarCuenta('login',mensaje);
+    }
+
+    formulario('login',(datos,form) => {
+        if (!datos.clave.trim()) {
+            id('aviso-cuenta').textContent = 'Escribe una contrase\u00f1a ficticia.';
+            return;
+        }
+        correo = datos.correo.trim();
+        try { sessionStorage.setItem(claveCuenta,correo); } catch {}
+        form.reset();
+        if (volverAProductos) {
+            location.replace('productos.html?perfil=1');
+            return;
+        }
+        abrirSitio();
+        id('mi-cuenta').focus();
+    });
+    formulario('registro',(datos,form) => {
+        const telefono = datos.telefono.trim();
+        if (!datos.nombre.trim() || !/^\+?[\d ().-]+$/.test(telefono) || !/^\d{7,15}$/.test(telefono.replace(/\D/g,''))) {
+            id('aviso-cuenta').textContent = 'Escribe un nombre y un tel\u00e9fono ficticio de 7 a 15 d\u00edgitos.';
+            return;
+        }
+        if (!validarClaves(datos)) return;
+        correoPendiente = datos.correo.trim();
+        registroPendiente = {nombre:datos.nombre.trim(),telefono};
+        form.reset();
+        mostrarCuenta('confirmar');
+    });
+    id('confirmar-cuenta').addEventListener('click', () => {
+        if (registroPendiente) {
+            guardarDatosPerfil(correoPendiente, registroPendiente.nombre, registroPendiente.telefono);
+            registroPendiente = null;
+        }
+        volverAlLogin('Cuenta confirmada en modo muestra.');
+    });
+    formulario('recuperar',(datos,form) => {
+        correoPendiente = datos.correo.trim();
+        form.reset();
+        mostrarCuenta('enlace');
+    });
+    formulario('nueva',(datos,form) => {
+        if (!validarClaves(datos)) return;
+        form.reset();
+        volverAlLogin('Cambio simulado. Ya puedes volver a iniciar sesi\u00f3n.');
+    });
+    document.querySelectorAll('[data-panel]').forEach(boton => {
+        boton.addEventListener('click', () => mostrarCuenta(boton.dataset.panel));
+    });
+    id('mi-cuenta').addEventListener('click', () => {
+        mostrarDatosPerfil(correo);
+        mostrarCuenta('perfil');
+    });
+    id('seguir').addEventListener('click', abrirSitio);
+    id('salir').addEventListener('click', () => {
+        correo = correoPendiente = '';
+        registroPendiente = null;
+        borrarDatosPerfil();
+        try { sessionStorage.removeItem(claveCuenta); } catch {}
+        mostrarCuenta('login','Cerraste la sesi\u00f3n.');
+    });
+    cuenta.addEventListener('cancel', evento => {
+        evento.preventDefault();
+        if (correo) abrirSitio();
+    });
+
+    const banner = id('banner');
+    const slides = Array.from(banner.querySelectorAll('.slide'));
+    const clip = id('clip');
+    const reducir = matchMedia('(prefers-reduced-motion: reduce)');
+    let actual = 0;
+    let detenido = reducir.matches;
+    let videoDetenido = reducir.matches;
+    let encima = false;
+    let toque = null;
+    let temporizador;
+
+    function controlarVideo() {
+        const activo = actual === 4 && !cuenta.open && !modalCarrito.open && !document.hidden && !videoDetenido;
+        if (activo) clip.play().catch(() => {
+            videoDetenido = true;
+            id('control-video').textContent = 'Reproducir video';
+        });
+        else clip.pause();
+        id('control-video').textContent = videoDetenido ? 'Reproducir video' : 'Pausar video';
+    }
+
+    function programar() {
+        clearTimeout(temporizador);
+        controlarVideo();
+        if (!detenido && !encima && !toque && !document.hidden && !cuenta.open
+            && !modalCarrito.open && !banner.contains(document.activeElement)) {
+            temporizador = setTimeout(() => mostrarSlide(actual + 1,false),4000);
+        }
+    }
+
+    function mostrarSlide(numero,manual = true) {
+        actual = (numero + slides.length) % slides.length;
+        id('pista').style.transform = 'translateX(-' + actual * 100 + '%)';
+        slides.forEach((slide,indice) => {
+            slide.inert = indice !== actual;
+            id('puntos').children[indice].setAttribute('aria-current', String(indice === actual));
+        });
+        id('posicion').setAttribute('aria-live',manual ? 'polite' : 'off');
+        id('posicion').textContent = (actual + 1) + ' de ' + slides.length;
+        programar();
+    }
+
+    slides.forEach((slide,indice) => {
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'punto';
+        boton.setAttribute('aria-label','Diapositiva ' + (indice + 1));
+        boton.addEventListener('click', () => mostrarSlide(indice));
+        id('puntos').append(boton);
+    });
+    id('anterior').addEventListener('click', () => mostrarSlide(actual - 1));
+    id('siguiente').addEventListener('click', () => mostrarSlide(actual + 1));
+    function textoPausa() { id('pausa').textContent = detenido ? 'Reproducir banner' : 'Pausar banner'; }
+    id('pausa').addEventListener('click', () => { detenido = !detenido; textoPausa(); programar(); });
+    id('control-video').addEventListener('click', () => { videoDetenido = !videoDetenido; controlarVideo(); });
+    banner.addEventListener('mouseenter', () => { encima = true; programar(); });
+    banner.addEventListener('mouseleave', () => { encima = false; programar(); });
+    banner.addEventListener('focusin', programar);
+    banner.addEventListener('focusout', () => setTimeout(programar,0));
+    document.addEventListener('visibilitychange', programar);
+    reducir.addEventListener('change', evento => {
+        if (evento.matches) { detenido = videoDetenido = true; textoPausa(); programar(); }
+    });
+    id('visor').addEventListener('touchstart', evento => {
+        toque = evento.touches.length === 1 ? evento.touches[0] : null;
+        programar();
+    },{passive:true});
+    id('visor').addEventListener('touchend', evento => {
+        const inicio = toque;
+        toque = null;
+        if (inicio && evento.changedTouches.length) {
+            const fin = evento.changedTouches[0];
+            const x = fin.clientX - inicio.clientX;
+            const y = fin.clientY - inicio.clientY;
+            if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y)) {
+                mostrarSlide(actual + (x < 0 ? 1 : -1));
+                return;
+            }
+        }
+        programar();
+    },{passive:true});
+    id('visor').addEventListener('touchcancel', () => { toque = null; programar(); });
+
+    leerCarrito();
+    mostrarCarrito();
+    textoPausa();
+    mostrarSlide(0,false);
+    if (correo) abrirSitio();
+    else mostrarCuenta('login');
+</script>
+</body>
+</html>

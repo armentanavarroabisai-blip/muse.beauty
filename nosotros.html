@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Conoce la historia, la meta y los contactos del proyecto escolar Muse Beauty.">
+<title>Sobre nosotros | Muse Beauty</title>
+<link rel="icon" href="mbbeauty.jpg" type="image/jpeg">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+<style>
+    :root {
+        color-scheme: light;
+        --cacao: #604734;
+        --vainilla: #fcf7d9;
+        --rubor: #f6d8d6;
+        --rosa: #f0c5d4;
+        --vino: #8c365b;
+        --tinta: #462431;
+        --papel: #fff9f4;
+        --borde: #e9c4d0;
+        --titulo: "Playfair Display", Georgia, serif;
+        --cuerpo: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--tinta); background: var(--papel); font: 16px/1.6 var(--cuerpo); }
+    h1,h2,h3,p { margin: 0 0 .6em; }
+    h1,h2,h3 { font-family: var(--titulo); line-height: 1.05; }
+    h2 { font-size: clamp(34px, 5vw, 54px); }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 3px solid var(--vino); outline-offset: 4px; }
+    .contenedor { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+
+    header { border-bottom: 1px solid var(--borde); background: #fff6f8; }
+    .cabecera { min-height: 76px; padding: 8px 0; }
+    .marca { display: inline-flex; align-items: center; gap: 10px; font: 700 25px var(--titulo); text-decoration: none; }
+    .marca img { width: 49px; height: 49px; object-fit: contain; border-radius: 9px; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+    nav a { font-size: 14px; font-weight: 700; text-decoration: none; }
+    nav a:hover, nav [aria-current] { color: var(--vino); text-decoration: underline; text-underline-offset: 4px; }
+
+    .portada {
+        display: grid; grid-template-columns: 1.4fr 1fr; align-items: stretch;
+        margin-top: 22px; overflow: hidden; border-radius: 24px; border: 1px solid var(--borde);
+        background: repeating-linear-gradient(90deg, #f6d8e2 0 18px, #fae7ee 18px 36px);
+    }
+    .portada-texto { align-self: center; margin: clamp(15px, 3vw, 33px); padding: clamp(21px, 4vw, 43px); border: 1px solid #e8b6c8; border-radius: 20px; background: #fffaf4f5; }
+    .portada-logo { width: min(215px, 82%); margin-bottom: 15px; }
+    .portada h1 { font-size: clamp(42px, 7vw, 85px); letter-spacing: -.06em; }
+    .portada p { max-width: 38ch; }
+    .portada-foto { width: 100%; height: 100%; min-height: 320px; max-height: 485px; object-fit: cover; object-position: center 36%; }
+    .boton { display: inline-block; min-height: 42px; padding: 8px 16px; border: 1px solid var(--vino); border-radius: 999px; color: #fff; background: var(--vino); text-decoration: none; font-weight: 700; }
+    .boton:hover { background: #702544; }
+
+    .seccion { padding: clamp(35px, 6vw, 68px) 0; }
+    .historia { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .historia article { padding: clamp(18px, 4vw, 35px); border: 1px solid var(--borde); border-radius: 20px; }
+    .historia article:first-child { background: var(--vainilla); }
+    .historia article:nth-child(2) { background: #fde7ed; }
+    .historia strong { display: block; margin-bottom: 8px; color: var(--vino); font: italic 600 43px var(--titulo); }
+    .historia p { max-width: 54ch; }
+
+    .redes { background: #f9e6ee; }
+    .redes .intro { margin-bottom: 19px; }
+    .maquetas { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+    figure { overflow: hidden; margin: 0; padding: 10px; border: 1px solid var(--borde); border-radius: 16px; background: #fffdfb; }
+    figure img { width: 100%; height: auto; border: 1px solid #f0d9e1; border-radius: 8px; }
+    figcaption { padding: 10px 4px 5px; overflow-wrap: anywhere; }
+    figcaption strong { display: block; }
+    figcaption a { color: var(--vino); font-size: 14px; font-weight: 700; }
+
+    .contacto { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .contacto-datos { padding: clamp(19px, 4vw, 32px); border: 1px solid var(--borde); border-radius: 18px; background: #fff1f5; }
+    .contacto-datos h3 { font-size: 25px; }
+    .contacto-datos a { color: var(--vino); font-weight: 700; overflow-wrap: anywhere; }
+    .contacto-datos ul { margin: 0; padding-left: 18px; }
+
+    footer { padding: 25px 0; background: #5c3d43; color: #fff7ef; }
+    footer strong { font: 700 25px var(--titulo); }
+    footer :focus-visible { outline-color: #fff7ef; }
+
+    @media(max-width:760px) {
+        .maquetas { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        .portada { grid-template-columns: 1.15fr 1fr; }
+        .portada-foto { min-height: 260px; }
+    }
+    @media(max-width:570px) {
+        .contenedor { width: calc(100% - 26px); }
+        .portada,.historia,.maquetas,.contacto { grid-template-columns: 1fr; }
+        .portada-foto { height: 235px; min-height: 0; }
+        figure { width: min(100%, 425px); margin-inline: auto; }
+    }
+    .ayuda {
+        background: linear-gradient(135deg, #fbe2ec, #fff4e6);
+        border-block: 1px solid var(--borde);
+    }
+    .ayuda-encabezado { max-width: 64ch; margin-bottom: 20px; }
+    .ayuda-rejilla { display: grid; grid-template-columns: 1fr 1.45fr; gap: 16px; align-items: start; }
+    .ayuda-panel { background: #fffcf9; border: 1px solid var(--borde); border-radius: 18px; padding: clamp(16px, 3vw, 24px); }
+    .ayuda-panel h3 { font-size: 26px; }
+    .ayuda-panel ol { margin: 12px 0; padding-left: 22px; }
+    .ayuda-panel li { margin-bottom: 8px; }
+    .dudas details { padding: 10px 0; border-top: 1px solid var(--borde); }
+    .dudas details:last-child { padding-bottom: 0; }
+    .dudas summary { cursor: pointer; color: var(--vino); font-weight: 700; }
+    .dudas details p { margin: 7px 0 0; }
+    @media (max-width: 700px) {
+        .ayuda-rejilla { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+<header>
+    <div class="contenedor fila cabecera">
+        <a class="marca" href="principal.html"><img src="mbbeauty.jpg" alt="">Muse Beauty</a>
+        <nav aria-label="Men&uacute; principal">
+            <a href="principal.html">Inicio</a>
+            <a href="productos.html">Productos</a>
+            <a href="inspo.html">Inspo</a>
+            <a href="nosotros.html" aria-current="page">Sobre nosotros</a>
+            <a href="#soporte">Soporte</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="portada contenedor" aria-labelledby="titulo">
+        <div class="portada-texto">
+            <img class="portada-logo" src="muselogo-rosa.png" alt="Muse Beauty">
+            <h1 id="titulo">Sobre nosotros</h1>
+            <p>Muse Beauty nace de las ganas de jugar con el maquillaje y compartir ideas para que cada quien encuentre su estilo.</p>
+            <a class="boton" href="#contacto">Ver contactos</a>
+        </div>
+        <img class="portada-foto" src="nosotros-media/editorial-rosa.webp" alt="Modelo con maquillaje en tonos rosa y un rubor compacto">
+    </section>
+
+    <section class="contenedor seccion historia" aria-label="Nuestra historia y meta">
+        <article>
+            <h2>C&oacute;mo empezamos</h2>
+            <strong>2026</strong>
+            <p>Muse Beauty comenz&oacute; en 2026 como un proyecto escolar de preparatoria. Dise&ntilde;amos una tienda de muestra para reunir productos de maquillaje, explicar para qu&eacute; sirven y compartir ideas de looks.</p>
+        </article>
+        <article>
+            <h2>Nuestra meta</h2>
+            <p>Queremos que explorar maquillaje sea sencillo y divertido. Puedes buscar por categor&iacute;a, comparar productos y descubrir qu&eacute; tonos y acabados puedes combinar para recrear un look.</p>
+            <a class="boton" href="inspo.html">Explorar Inspo</a>
+        </article>
+    </section>
+
+    <section id="redes" class="seccion redes" aria-labelledby="titulo-redes">
+        <div class="contenedor">
+            <h2 id="titulo-redes">Muse Beauty en redes</h2>
+            <p class="intro">As&iacute; se ver&iacute;an nuestros perfiles. Las tres im&aacute;genes son maquetas ficticias del proyecto escolar.</p>
+            <div class="maquetas">
+                <figure>
+                    <img src="nosotros-media/instagram.png" alt="Maqueta de Instagram con looks, rubor Biss&uacute;, polvo Fit Me y gloss Italia Deluxe" loading="lazy">
+                    <figcaption><strong>Instagram</strong>@musebeauty.proyecto<br><a href="nosotros-media/instagram.png" download>Descargar imagen</a></figcaption>
+                </figure>
+                <figure>
+                    <img src="nosotros-media/facebook.png" alt="Maqueta de Facebook con publicaciones de Milani Make It Last, Baked Blush y Flawless Concealer" loading="lazy">
+                    <figcaption><strong>Facebook</strong>Muse Beauty Proyecto<br><a href="nosotros-media/facebook.png" download>Descargar imagen</a></figcaption>
+                </figure>
+                <figure>
+                    <img src="nosotros-media/tiktok.png" alt="Maqueta de TikTok con miniaturas verticales de looks y sus productos, como Sky High y Gloss NYX" loading="lazy">
+                    <figcaption><strong>TikTok</strong>@musebeauty.looks<br><a href="nosotros-media/tiktok.png" download>Descargar imagen</a></figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contenedor seccion" aria-labelledby="titulo-contacto">
+        <h2 id="titulo-contacto">Contacto</h2>
+        <div class="contacto">
+            <article class="contacto-datos">
+                <h3>Correo del proyecto</h3>
+                <p><a href="mailto:hola@musebeauty.example">hola@musebeauty.example</a></p>
+                <p>Direcci&oacute;n ficticia para la demostraci&oacute;n escolar.</p>
+            </article>
+            <article class="contacto-datos">
+                <h3>Redes de muestra</h3>
+                <ul>
+                    <li>Instagram: @musebeauty.proyecto</li>
+                    <li>Facebook: Muse Beauty Proyecto</li>
+                    <li>TikTok: @musebeauty.looks</li>
+                </ul>
+                <a href="#redes">Ver las maquetas</a>
+            </article>
+        </div>
+    </section>
+    <section id="soporte" class="seccion ayuda" aria-labelledby="titulo-soporte">
+        <div class="contenedor">
+            <div class="ayuda-encabezado">
+                <h2 id="titulo-soporte">Soporte t&eacute;cnico</h2>
+                <p>Encuentra qu&eacute; hacer si tienes problemas con tu cuenta, el cat&aacute;logo o un pedido de muestra.</p>
+            </div>
+            <div class="ayuda-rejilla">
+                <article class="ayuda-panel">
+                    <h3>Qu&eacute; hacer si algo falla</h3>
+                    <ol>
+                        <li>Abre Muse Beauty desde la direcci&oacute;n del sitio publicado y actualiza la p&aacute;gina. En Windows, puedes usar <strong>Ctrl + F5</strong>.</li>
+                        <li>Si el problema sigue, anota la p&aacute;gina, lo que hiciste y el mensaje que apareci&oacute;. Puedes tomar una captura sin mostrar datos personales.</li>
+                        <li>Comparte esa informaci&oacute;n con quien administra el proyecto escolar. Si es un pedido, incluye solo el <strong>n&uacute;mero de muestra</strong>.</li>
+                    </ol>
+                    <a class="boton" href="#contacto">Ver contacto del proyecto</a>
+                </article>
+                <article class="ayuda-panel dudas" aria-labelledby="titulo-dudas">
+                    <h3 id="titulo-dudas">Preguntas frecuentes</h3>
+                    <details>
+                        <summary>No puedo iniciar sesi&oacute;n. &iquest;Qu&eacute; hago?</summary>
+                        <p>Ve a <a href="principal.html">Inicio</a> y prueba con <strong>demo@example.com</strong> y <strong>MuseDemo2026</strong>. Si quieres ver el flujo de recuperaci&oacute;n, pulsa <strong>&iquest;Olvidaste tu contrase&ntilde;a?</strong> y abre el enlace de prueba que aparece en pantalla.</p>
+                    </details>
+                    <details>
+                        <summary>&iquest;C&oacute;mo cambio mis datos o mi foto?</summary>
+                        <p>Inicia sesi&oacute;n y abre <strong>Mi cuenta</strong>. Pulsa <strong>Editar perfil</strong> para cambiar tus datos ficticios, o <strong>Cambiar foto</strong> para elegir un archivo JPG, PNG o WebP de hasta 8 MB.</p>
+                    </details>
+                    <details>
+                        <summary>Las fotos de los productos no aparecen.</summary>
+                        <p>Si administras el sitio, comprueba que la carpeta <code>muse-productos</code> y las fotos sueltas est&eacute;n junto a <code>productos.html</code>. Conserva los nombres de los archivos y vuelve a subir las im&aacute;genes faltantes.</p>
+                    </details>
+                    <details>
+                        <summary>&iquest;C&oacute;mo cambio o quito un producto del carrito?</summary>
+                        <p>Abre <strong>Carrito</strong> y usa <strong>+</strong> o <strong>-</strong> para cambiar la cantidad. Si la cantidad llega a cero, el producto se quita del carrito.</p>
+                    </details>
+                    <details>
+                        <summary>&iquest;C&oacute;mo rastreo mi pedido de muestra?</summary>
+                        <p>En <strong>Mi cuenta</strong>, abre <strong>Rastrea tu pedido</strong>. Escribe el correo ficticio y el n&uacute;mero del &uacute;ltimo pedido que hiciste en esa pesta&ntilde;a. Para probar, usa <strong>demo@example.com</strong> y <strong>MUSE-DEMO</strong>.</p>
+                    </details>
+                    <details>
+                        <summary>&iquest;Se realizan cobros o env&iacute;os reales?</summary>
+                        <p>Los pedidos, pagos y entregas son simulaciones del proyecto escolar. Usa datos ficticios y evita ingresar informaci&oacute;n bancaria.</p>
+                    </details>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="contenedor fila">
+        <strong>Muse Beauty</strong>
+        <span>&copy; 2026 &middot; Proyecto escolar</span>
+        <a href="#soporte">Soporte t&eacute;cnico</a>
+        <a href="principal.html">Volver al inicio</a>
+    </div>
+</footer>
+</body>
+</html>
